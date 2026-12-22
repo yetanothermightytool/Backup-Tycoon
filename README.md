@@ -985,9 +985,9 @@ From day 150 a provider now and then fails in a region for 1 to 4 days (Nubis ab
 
 Without room on a proxy **and** on a rack or the hardened repository, a client has no backup at all and pays nothing. Capacity is handed out in the order the contracts were signed.
 
-**Delivery** (setup option *next day, with shortages*, standard): hardware is paid at once and arrives the next morning. The card shows what is on its way (📦 +2 day 154).
+**Delivery:** in new games hardware is there at once (*instant*, standard), and there are no shortages. The setup option **Hardware delivery: next day, shortages** makes it harder: hardware is paid at once and arrives the next morning. The card shows what is on its way (📦 +2 day 154).
 
-Now and then, from day 91 on, a **hardware shortage** hits for 30 days, with at least 60 quiet days before the next one. The log and a red line in the hardware panel say so.
+With this option, now and then, from day 91 on, a **hardware shortage** hits for 30 days, with at least 60 quiet days before the next one. The log and a red line in the hardware panel say so.
 
 | Supplier | Normal | In a shortage |
 |---|---|---|
@@ -996,7 +996,7 @@ Now and then, from day 91 on, a **hardware shortage** hits for 30 days, with at 
 
 - **Onboarding:** a new client waits 7 days for its hardware without losing happiness. STATUS shows 🆕 meanwhile. It only pays once its backup runs.
 - **Tenders** get 8 days instead of 5 to meet their requirements.
-- Renewing old units stays instant. With *instant*, every purchase is there at once and there are no shortages.
+- Renewing old units stays instant. Saved games keep the delivery they were started with.
 
 **🛡️ Cyber insurance** (card in the 🛡️ COMPLIANCE tab): one policy per region against penalties. See the section *Cyber insurance* below.
 
@@ -2195,7 +2195,7 @@ Normal phases alternate with a recession or a boom of 120 to 240 days, announced
 
 ### 📦 A realistic data market (three game options)
 
-All three can be switched in the setup or in a running game (🏦 → ⚙️ GAME OPTIONS). Realistic data growth is on for new games (older games keep the growth they had); the other two are off by default.
+All three can be switched in the setup or in a running game (🏦 → ⚙️ GAME OPTIONS). Realistic data growth and denser hardware are on for new games (older games keep the rules they had); price pressure is off by default.
 
 - **Realistic data growth:** every client has a usual size for its tier and industry (Bronze about 30 TB, Silver 120, Gold 400, ±30%; key accounts and tenders at least 1.5 times what they bring). Below it the data grows about 30% a year and flattens near it; above it only junk (ROT) creeps on, 5% a year. Without the option, data grows as before (Gold up to 12 times a year below 100 TB, then +0.7 TB a day for good).
 - **🧹 CLEAN UP** (a button over the client table, with realistic data growth): clients with DATA INSIGHT that carry more than 10% junk above their usual size can have it deleted. They pay 10 days of fees once, shrink to their usual size (so their bill and your storage shrink too) and gain 3 happiness. A legal hold keeps the data of some (20%, half in Healthcare, Finance and Legal). Once a year per client. With nothing to clean it stays in its place as a grey 🧹 CLEAN UP (0). DATA INSIGHT's own ROT clean-up (15% less storage for you) stays as it was.
@@ -2218,7 +2218,7 @@ All three can be switched in the setup or in a running game (🏦 → ⚙️ GAM
   - **🔁 CHANGE MAKER** shows four makers with their own version numbers and how long an upgrade there would wait for a quiet time. Each brings a new generation in another quarter and has an advantage of its own: 1 January (you start with it; upgrades 4% cheaper), 1 April (licence checks 40% cheaper), 1 July (the complicated one: upgrades take 20 days instead of 15) and 1 October (3% less engineer work during an upgrade instead of 5%).
   - A move costs 1.5 days of profit and takes 30 days with 10% less engineer work; you start on the newest generation with every client licensed, so there is nothing to check or audit meanwhile.
   - Without the option the audit stays a simple card.
-- **Denser hardware:** from the day it is switched on, a storage unit bought a year later holds 15% more TB (at most 3 times) and draws 5% less power (at most 40% less), for the same price. Units you have keep what they hold, so replacing old units brings room and saves power; research (Green cooling, Power-saving storage) comes on top. The buy button shows what a unit bought today holds; procurement counts in today's units.
+- **Denser hardware:** from the first day of a new game (or the day you switch it on) new storage slowly gets better: a unit bought a year later holds 15% more TB (at most 3 times) and draws 5% less power (at most 40% less), for the same price. Units you have keep what they hold, so replacing old units brings room and saves power; research (Green cooling, Power-saving storage) comes on top. The buy button shows what a unit bought today holds; procurement counts in today's units.
 - **Price pressure:** from the day it is switched on, the market price per TB falls 5% a year on every backup fee, to at most 40% below where it started (after about 10 years; shown under PRICES). Growth has to come from more clients and more services.
 
 <sub>[↑ Back to contents](#contents)</sub>
