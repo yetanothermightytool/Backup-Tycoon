@@ -96,6 +96,9 @@ th[data-act]{cursor:pointer}th[data-act]:hover{color:var(--accent)}
 .bnSh{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}
 .bnM{fill:var(--title)}
 .bnV{position:absolute;right:10px;top:6px;font-size:10px;color:var(--dim)}
+.bnX{position:absolute;left:0;top:0}
+.bnB{transform-origin:84px 32px;animation:bnSway 5s ease-in-out infinite}
+@keyframes bnSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .bn.go .bnL{animation:bnOn .15s linear var(--d) backwards}
 .bn.go .bnL.b{animation:bnOn .15s linear var(--d) backwards,bnBlink 2.4s steps(2,jump-none) 1.6s infinite}
 .bn.go .bnT{animation:bnName .6s ease-out .75s backwards}
@@ -131,7 +134,7 @@ select.chg{border-color:var(--warn);color:var(--warn);font-weight:bold}
 .seFt>div{flex:1 1 300px}
 .seFt button.big{margin:0}
 @media (max-width:820px){#overlay .box.setup{height:90vh}#setupBox{grid-template-columns:1fr}.seSc button{display:inline-block;width:auto;margin-right:4px}.seSc{margin-bottom:12px}.stRow button.big{flex-basis:45%}.stRow.sub button.big{flex-basis:30%}.stCols{grid-template-columns:1fr}.bnS{opacity:.25}#overlay .bnT h1{font-size:26px;letter-spacing:3px}}
-@media (prefers-reduced-motion:reduce){.bn .bnL,.bn .bnT{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.bn .bnL,.bn .bnT,.bnB{animation:none!important}}
 #overlay .box .ovx{position:sticky;top:-12px;float:right;margin:-10px -16px 0 10px;z-index:2;font-size:14px;padding:2px 9px}
 #overlay h1{margin:0;font-size:40px;letter-spacing:6px;color:var(--title);text-shadow:var(--titleshadow)}
 #overlay td{padding:3px 14px 3px 0;font-size:13px;border:0;white-space:normal}
@@ -838,10 +841,10 @@ const LOG_PIN = /^(💀|🏰|🧨|📰 LEAKED|🏛️ The regulator|🔥 SITE|�
 function log(msg, cls) { const L = S.log; L.unshift({ d: S.day, msg, cls: cls || '' }); if (S.run && LOG_PIN.test(msg)) L[0].pin = 1; const o = L[LOG_KEEP.all]; if (o && o.cls !== 'r' && o.cls !== 'y') L.splice(LOG_KEEP.all, 1); if (L.length > LOG_KEEP.warn) L.pop(); }
 
 /* ---- game setup, chosen before the start: scenario plus a few rules */
-const VERSION = '9.5.0';
+const VERSION = '9.6.0';
 /* the version the players see (CHANGELOG.md); VERSION is the internal build (CHANGELOG-internal.md). It changes only on the owner's word */
 const PUB = '1.0.9';
-const OPT_DEF = { first: 0, mini: 1, offb: 1, swgen: 1, scen: 'standard', cash: CFG.START_CASH, atk: 1, grow: 1, rival: 1, disaster: 1, deal: 0, keys: 4, rpick: 1, rushes: 1, supply: 1, reg: 1, fates: 1, m365: 1, tax: 1, energy: 1, newcomers: 1, giant: 1, cout: 0, priv: 0, mega: 0, pshort: 0, enreg: 1, pqc: 0, econ: 0, mkt: 0, own: 0, board: 0, pers: 0, crisis: 0, adapt: 0, rank: 0, story: 0, tips: 0, review: 0, survey: 1, cprice: 1, dgrow: 1, stock: 1, tkcap: 1, mlead: 1, dense: 0, ppress: 0, hq: 0, dayMs: CFG.DAY_MS, target: 0 , cosup: 1, team: 1, aiops: 1, mbid: 1, nem: 1, rescue: 1, hard: 1, pbpay: 1, perk: 0, labour: 1, cable: 1, saas: 1, endp: 1 };
+const OPT_DEF = { first: 0, mini: 1, offb: 1, swgen: 1, scen: 'standard', cash: CFG.START_CASH, atk: 1, grow: 1, rival: 1, disaster: 1, deal: 0, keys: 4, rpick: 1, rushes: 1, supply: 0, reg: 1, fates: 1, m365: 1, tax: 1, energy: 1, newcomers: 1, giant: 1, cout: 0, priv: 0, mega: 0, pshort: 0, enreg: 1, pqc: 0, econ: 0, mkt: 0, own: 0, board: 0, pers: 0, crisis: 0, adapt: 0, rank: 0, story: 0, tips: 0, review: 0, survey: 1, cprice: 1, dgrow: 1, stock: 1, tkcap: 1, mlead: 1, dense: 1, ppress: 0, hq: 0, dayMs: CFG.DAY_MS, target: 0 , cosup: 1, team: 1, aiops: 1, mbid: 1, nem: 1, rescue: 1, hard: 1, pbpay: 1, perk: 0, labour: 1, cable: 1, saas: 1, endp: 1 };
 /* scenarios: opt = rules they preset; inds = only these industries; pay = fee factor; loan = daily instalment */
 const GREEN_CO2 = 0.05;   // Net zero, t of CO₂ a day (calibrated)
 const SCEN = [
@@ -870,7 +873,7 @@ const SETUP = [
   ['keys', 'Key accounts at once (one per ' + CFG.KEY.per + ' clients)', [[2, 'at most 2'], [4, 'at most 4 · standard'], [6, 'at most 6']]],
   ['rpick', 'Restore point after ransomware', [[0, 'automatic'], [1, 'you choose · standard']]],
   ['rushes', 'Rush periods', [[0, 'two (Black Friday, year-end)'], [1, 'all, by region · standard']]],
-  ['supply', 'Hardware delivery', [[0, 'instant'], [1, 'next day, shortages · standard']], 'Hardware arrives the next day. Now and then a shortage makes it slow and dear, and an express supplier appears.'],
+  ['supply', 'Hardware delivery', [[0, 'instant · standard'], [1, 'next day, shortages']], 'Instant: what you buy is there at once, and there are no shortages. Next day: it arrives the day after. Now and then a shortage makes it slow and dear, and an express supplier appears.'],
   ['hq', 'Headquarters', [[0, '🇪🇺 Europe · standard'], [1, '🌎 North America · more pay, more risk'], [2, '🌏 Asia-Pacific · in between'], [3, '🇨🇭 Switzerland · premium, dear cloud'], [4, '🌍 Middle East · rich, hot, low taxes'], [5, '🌎 South America · cheap start, high taxes']],
     'Europe: normal pay and risks, cloud $0.90/TB. North America: clients pay 20% more, cloud 20% cheaper, 50% more attacks, hurricanes. Asia-Pacific: clients pay 15% more, cloud 10% cheaper, 20% more attacks, typhoons. Switzerland: clients pay 25% more, cloud 10% dearer, fewer disasters. Middle East: clients pay 30% more, taxes 9%, cloud 20% dearer, 30% more attacks, many clients keep their data in the region. South America: a cheap site and green power, but clients pay 10% less, taxes 30%, 40% more attacks, floods.'],
   ['fates', 'Client fates', [[0, 'off'], [1, 'on · standard']], 'Mergers, takeovers, bankruptcies and IPOs of your clients.'],
@@ -907,7 +910,7 @@ const SETUP = [
   ['endp', 'Endpoint backup', [[0, 'off'], [1, 'on · standard']], 'From day 450, unlocked once on the CLOUD tab: your clients\' laptops and desktops backed up in the cloud, button L in the protection plan, billed per device. Stolen laptops and ransomware on a device become restore tickets. Off: none of it.'],
   ['aiops', 'AI agents in your operations', [[0, 'off'], [1, 'on · standard']], 'From day ' + 90 + ', AI agents you can buy on the STAFF tab: a ticket agent and a forensics agent take over part of the engineers\' work for a licence a day. They make mistakes now and then, and a forged ticket can hijack them (prompt injection). Off: no agents.'],
   ['tkcap', 'Ticket fees', [[0, 'a share of the daily fee'], [1, 'capped, some free · standard']], 'File, AI, container and Identity Directory restores (tickets): standard, each brings $60 + 80% of the client\'s daily fee, but at most $' + CFG.TICKET.cap.bronze + ' (Bronze), $' + CFG.TICKET.cap.silver + ' (Silver) or $' + CFG.TICKET.cap.gold + ' (Gold); Silver clients get ' + CFG.TICKET.free.silver + ' and Gold clients ' + CFG.TICKET.free.gold + ' tickets a contract year free (+' + CFG.TICKET.sat + ' happiness instead of +6). Off: no cap and nothing free.'],
-  ['dense', 'Denser hardware', [[0, 'off · standard'], [1, 'on']], 'From the day it is switched on, every year a new storage unit holds 15% more TB for the same price (at most 3 times) and draws 5% less power (at most 40% less). Units you have keep what they hold; replacing old ones brings room.'],
+  ['dense', 'Denser hardware', [[0, 'off'], [1, 'on · standard']], 'From the day it is switched on, every year a new storage unit holds 15% more TB for the same price (at most 3 times) and draws 5% less power (at most 40% less). Units you have keep what they hold; replacing old ones brings room.'],
   ['ppress', 'Price pressure', [[0, 'off · standard'], [1, 'on']], 'From the day it is switched on, the market price per TB falls 5% a year, to at most 40% below where it started: your backup fees follow, so growth has to come from more clients and more services.'],
   ['tips', 'Tips', [[0, 'off · standard'], [1, 'on']], 'A short tip, once, the first time something new happens: ransomware, a full rack, a law, a poaching attempt, a rush period, a key account and more.'],
   ['cprice', 'Contract pricing', [[0, 'classic'], [1, 'index · standard']], 'Classic: a renewal every 60 to 90 days, a happy client pays 10% (or 20%) more each time, up to about 130% of list. Index: contracts run about a year, a happy client accepts +3% (or +6%), never above your current price for its tier plus 20%; who already pays more keeps its price and gets no raise.'],
@@ -927,6 +930,7 @@ const SETUP = [
 const DISASTERS = ['A fire in the server room', 'A burst water pipe right above the racks', 'A two-day power cut, and a generator without diesel', 'An excavator found the main power line', 'The air conditioning gave up during a heatwave'];
 let OPT = Object.assign({}, OPT_DEF);
 try { const o = JSON.parse(localStorage.getItem('backuptycoon.setup') || 'null');
+  if (o && !(o.v >= 2)) { if (o.supply === 1) delete o.supply; if (o.dense === 0) delete o.dense; }   // 9.6.0: a setup stored with the old standard follows the new one, once
   if (o && typeof o === 'object' && o.scen !== 'tutorial') for (const k in OPT_DEF) { if (k === 'scen' ? SCEN.some(x => x.id === o[k]) : typeof o[k] === 'number' && isFinite(o[k]) && o[k] >= 0) OPT[k] = o[k]; }
   OPT.dayMs = clamp(OPT.dayMs, 1000, 20000);
 } catch (e) { OPT = Object.assign({}, OPT_DEF); }
@@ -968,7 +972,7 @@ function messSetup() {
 function startGame() {
   const sc = scen(); S.cash = OPT.cash; S.pay = sc.pay || 1; S.inds = sc.inds || null; S.loan = sc.loan ? Object.assign({}, sc.loan) : null;
   // the tutorial is played once: the next NEW GAME starts with the player's own setup
-  if (sc.id !== 'tutorial') try { localStorage.setItem('backuptycoon.setup', JSON.stringify(OPT)); } catch (e) { /* storage unavailable */ }
+  if (sc.id !== 'tutorial') try { localStorage.setItem('backuptycoon.setup', JSON.stringify(Object.assign({ v: 2 }, OPT))); } catch (e) { /* storage unavailable */ }
   overlay(null); S.run = true; S.speed = 1; if (OPT.first === 1 && firstOk()) firstHard(); if (sc.setup) sc.setup(); setTarget(OPT.target);
   if (sc.id === 'tutorial') tutLeads(); else { makeLead(); makeLead(); }
   log('Nightshift Backup opens for business: one ' + (S.infra.perf ? 'rack' : 'hardened repository') + ', one proxy, one engineer and a dream.', 'g');
@@ -5384,7 +5388,7 @@ const SET_TXT = {
   grow: 'How fast your clients\' data grows. More data needs more storage.', dgrow: 'Clients grow to a usual size for their tier, then slow down.', mlead: 'With a strong sales team more than one prospect a day.', mkt: 'One market for the company, or a fresh one in every region.', keys: 'Very large clients. You may hold one for every ' + CFG.KEY.per + ' clients, up to this limit.', rushes: 'Busy seasons such as Black Friday, when clients need more.', fates: 'Your clients merge, get bought, go public or go bankrupt.', offb: 'A leaving client may want its data exported first.', mbid: 'From day 365 very big clients put their backup out to tender.', rescue: 'From day 300 famous strangers ask you to save their data.', survey: 'Twice a year your clients rate you and say what bothers them.',
   rival: CFG.RIVAL.name + ', and later ' + CFG.RIVAL2.name + ', court your clients.', pers: 'Each one has its own strategy: price war, bad press, takeovers or pacts.', newcomers: 'Buy a competitor out, and months later a new one may appear.', giant: 'Late in the game a giant enters your regions. It cannot be bought.', nem: 'From day 365 one challenger goes after you personally.', rank: 'Once a year you and your competitors are ranked.',
   cprice: 'Yearly contracts with small raises, or short ones with bigger raises.', tax: 'A tax on your profit, by region.', deal: 'Take the provider\'s price, or negotiate volume contracts.', tkcap: 'What a small restore earns: with a cap, or a share of the daily fee.', econ: 'Recessions and booms, announced ahead.', ppress: 'The market price per TB falls 5% a year.', stock: 'After the IPO a share price, quarterly reports and activists.', hard: 'From 1,000 clients size alone no longer keeps you safe.',
-  supply: 'Hardware is there at once, or arrives the next day with shortages.', swgen: 'A new version of your backup software every year. Upgrade in time.', dense: 'New storage holds more TB for the same money every year.', m365: 'A second business: backup of mail, files and chats.', cosup: 'Support tickets of CloudOffice clients cost money, not only time.', saas: 'From day 250 backup for your clients\' CRM and code platforms.', endp: 'From day 450 backup for laptops and desktops.',
+  supply: 'Hardware is there at once, or arrives the next day with shortages.', swgen: 'A new version of your backup software every year. Upgrade in time.', dense: 'New storage slowly holds more TB for the same money: 15% more a year.', m365: 'A second business: backup of mail, files and chats.', cosup: 'Support tickets of CloudOffice clients cost money, not only time.', saas: 'From day 250 backup for your clients\' CRM and code platforms.', endp: 'From day 450 backup for laptops and desktops.',
   reg: 'Laws arrive one by one and demand locks, copies and tests.', pqc: 'The last law: every backup must be encrypted anew.', priv: 'People ask for their data, and you have a deadline.', energy: 'Power, cooling and CO₂ cost money. Green sites win clients.', enreg: 'Now and then power gets very dear or scarce.', pshort: 'Some energy crises force your sites to draw less power.',
   team: 'Engineers with names, skills and moods, who may be poached.', labour: 'Wages and free engineers differ by region.', aiops: 'AI agents take over part of the work, and sometimes err.', board: 'A board sets targets every few months: money or strikes.', crisis: 'After a data loss the press calls, and you choose the words.', story: 'Stories over months with decisions that matter.', review: 'A card with your year in numbers.', mini: 'Short puzzles for a bonus. You can always skip them.', pbpay: 'Three rules of your own are free, more of them cost.' };
 const SET_NEEDS = Object.assign({ labour: 'team' }, OPT_NEEDS);
@@ -12411,7 +12415,7 @@ function loadGame(sv) {
   if (sv.v !== VERSION) { const bk = JSON.stringify(sv), put = x => { try { localStorage.setItem(SAVE_KEY + '.bak', x); } catch (e) { /* storage full or unavailable */ } }; if (canZip()) zipTxt(bk).then(put, () => put(bk)); else put(bk); }   // the original, before the first save in this version replaces it
   const from = sv.v; sv = saveUp(nameFix(sv));
   const st = sv.s, best = S.best;
-  OPT = Object.assign({}, OPT_DEF, sv.opt || {}); if (!('mini' in (sv.opt || {}))) OPT.mini = 0; if (!('dgrow' in (sv.opt || {}))) OPT.dgrow = 0; if (!('offb' in (sv.opt || {}))) OPT.offb = 0; if (!('swgen' in (sv.opt || {}))) OPT.swgen = 0; if (!('stock' in (sv.opt || {}))) OPT.stock = 0; if (!('team' in (sv.opt || {}))) OPT.team = 0; if (!('labour' in (sv.opt || {}))) OPT.labour = 0; if (!('cable' in (sv.opt || {}))) OPT.cable = 0; if (!('saas' in (sv.opt || {}))) OPT.saas = 0; if (!('endp' in (sv.opt || {}))) OPT.endp = 0; if (!('survey' in (sv.opt || {}))) OPT.survey = 0; if (!('mbid' in (sv.opt || {}))) OPT.mbid = 0; if (!('nem' in (sv.opt || {}))) OPT.nem = 0; if (!('rescue' in (sv.opt || {}))) OPT.rescue = 0; if (!('hard' in (sv.opt || {}))) OPT.hard = 0; if (!('pbpay' in (sv.opt || {}))) OPT.pbpay = 0; if (!('cprice' in (sv.opt || {}))) OPT.cprice = 0; if (!('aiops' in (sv.opt || {}))) OPT.aiops = 0; if (!('tkcap' in (sv.opt || {}))) OPT.tkcap = 0; if (!('mlead' in (sv.opt || {}))) OPT.mlead = 0; if (!('cosup' in (sv.opt || {}))) OPT.cosup = 0; if (!('enreg' in (sv.opt || {})) || OPT.enreg === 0 && verLt(from, '5.24.2')) OPT.enreg = 2;   // older games keep their growth
+  OPT = Object.assign({}, OPT_DEF, sv.opt || {}); if (!('mini' in (sv.opt || {}))) OPT.mini = 0; if (!('dense' in (sv.opt || {}))) OPT.dense = 0; if (!('dgrow' in (sv.opt || {}))) OPT.dgrow = 0; if (!('offb' in (sv.opt || {}))) OPT.offb = 0; if (!('swgen' in (sv.opt || {}))) OPT.swgen = 0; if (!('stock' in (sv.opt || {}))) OPT.stock = 0; if (!('team' in (sv.opt || {}))) OPT.team = 0; if (!('labour' in (sv.opt || {}))) OPT.labour = 0; if (!('cable' in (sv.opt || {}))) OPT.cable = 0; if (!('saas' in (sv.opt || {}))) OPT.saas = 0; if (!('endp' in (sv.opt || {}))) OPT.endp = 0; if (!('survey' in (sv.opt || {}))) OPT.survey = 0; if (!('mbid' in (sv.opt || {}))) OPT.mbid = 0; if (!('nem' in (sv.opt || {}))) OPT.nem = 0; if (!('rescue' in (sv.opt || {}))) OPT.rescue = 0; if (!('hard' in (sv.opt || {}))) OPT.hard = 0; if (!('pbpay' in (sv.opt || {}))) OPT.pbpay = 0; if (!('cprice' in (sv.opt || {}))) OPT.cprice = 0; if (!('aiops' in (sv.opt || {}))) OPT.aiops = 0; if (!('tkcap' in (sv.opt || {}))) OPT.tkcap = 0; if (!('mlead' in (sv.opt || {}))) OPT.mlead = 0; if (!('cosup' in (sv.opt || {}))) OPT.cosup = 0; if (!('enreg' in (sv.opt || {})) || OPT.enreg === 0 && verLt(from, '5.24.2')) OPT.enreg = 2;   // older games keep their growth
   S.clients = st.clients.map(o => fillIn(Object.assign({}, o, { inc: null, drill: null, has: {} }), CLIENT_DEF));
   const byId = new Map(); for (const c of S.clients) if (!byId.has(c.id)) byId.set(c.id, c);
   S.incidents = st.incidents.map(o => Object.assign({}, o, { c: byId.get(o.c) })).filter(i => i.c);
@@ -12528,7 +12532,18 @@ function importText(text) {
 
 /* the banner of the start screen: racks on both sides, the logo and the name. The lights come on once per visit, then a few keep blinking */
 let START_SEEN = false;
-function startBanner() {
+/* 24 to 26 December: a fir branch with a ball in the corner of the banner */
+const xmasDay = d => d.getMonth() === 11 && d.getDate() >= 24 && d.getDate() <= 26;
+function xmasHtml() {
+  let g = ''; const twig = (x0, y0, x1, y1, n, len) => { const dx = x1 - x0, dy = y1 - y0, a = Math.atan2(dy, dx);
+    g += '<path d="M' + x0 + ' ' + y0 + ' L' + x1 + ' ' + y1 + '" stroke="#7a5230" stroke-width="2.5"/>';
+    for (let i = 1; i <= n; i++) for (const s of [-1, 1]) { const t = i / n, l = len * (1.15 - 0.6 * t), b = a + s * (0.75 - 0.25 * t), x = x0 + dx * t, y = y0 + dy * t;
+      g += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' l' + (Math.cos(b) * l).toFixed(1) + ' ' + (Math.sin(b) * l).toFixed(1) + '" stroke="' + ((i + (s > 0 ? 1 : 0)) % 2 ? '#2f8f55' : '#1f6e40') + '"/>'; } };
+  twig(-6, 2, 46, 84, 17, 21); twig(-6, 4, 158, 24, 30, 24); twig(40, 8, 112, 50, 15, 17);
+  return '<svg class="bnX" width="180" height="140" viewBox="0 0 180 140" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round">' + g + '</g>' +
+    '<g class="bnB"><path d="M84 32 V66" stroke="#e0b040" stroke-width="1.4"/><rect x="79" y="64" width="10" height="7" rx="1.5" fill="#e0b040"/><circle cx="84" cy="92" r="22" fill="#cf2338"/><path d="M62.6 87 Q84 97 105.4 87 M62.6 97 Q84 107 105.4 97" fill="none" stroke="#ffd98a" stroke-width="2"/><ellipse cx="76" cy="81" rx="5" ry="3.4" transform="rotate(-35 76 81)" fill="#fff" opacity=".65"/></g></svg>';
+}
+function startBanner(now) {
   const go = START_SEEN ? '' : ' go'; START_SEEN = true;
   let g = '';
   [[18, 40], [74, 22], [130, 58], [186, 34], [768, 34], [824, 58], [880, 22], [936, 40]].forEach(([x, y], i) => {
@@ -12538,7 +12553,7 @@ function startBanner() {
       g += '<rect class="bnU" x="' + (x + 5) + '" y="' + r + '" width="36" height="8"/><circle class="bnL' + (n === 3 ? ' w' : n % 3 === 1 ? ' a' : '') + (n % 4 === 0 ? ' b' : '') + '" style="--d:' + (from * 0.16 + k * 0.05).toFixed(2) + 's" cx="' + (x + 36) + '" cy="' + (r + 4) + '" r="2"/>';
     }
   });
-  return '<div class="bn' + go + '"><svg class="bnS" viewBox="0 0 1000 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' + g + '<line class="bnF" x1="0" y1="142" x2="1000" y2="142"/></svg>' +
+  return '<div class="bn' + go + '"><svg class="bnS" viewBox="0 0 1000 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' + g + '<line class="bnF" x1="0" y1="142" x2="1000" y2="142"/></svg>' + (xmasDay(now || new Date()) ? xmasHtml() : '') +
     '<div class="bnT"><svg width="66" height="66" viewBox="0 0 40 40" aria-hidden="true"><path class="bnSh" d="M20 4 L33 9 V19 C33 27 27 33 20 36 C13 33 7 27 7 19 V9 Z"/><path class="bnM" d="M22 12 a8 8 0 1 0 6 11 a6.2 6.2 0 1 1 -6 -11 Z"/></svg>' +
     '<div><h1>BACKUP TYCOON</h1><p>A NIGHTSHIFT BACKUP START-UP STORY</p></div></div><span class="bnV" title="build ' + VERSION + '">v' + PUB + '</span></div>';
 }
