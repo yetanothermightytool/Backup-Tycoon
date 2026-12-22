@@ -8,7 +8,7 @@ You run **Nightshift Backup**, a backup service provider. Clients pay per TB and
 
 1. **[Getting started](#start)**: [Getting started](#getting-started) · [🚀 Quick start: tips for the start](#quick-start-tips-for-the-start) · [Controls](#controls) · [Saving](#saving) · [Scenarios and setup](#scenarios-and-setup) · [⚙️ Game options in a running game](#game-options-in-a-running-game) · [🎓 Tutorial, tips and the year in review](#tutorial-tips-and-the-year-in-review)
 2. **[Goals and the end of the game](#goals)**: [Goal and game over](#goal-and-game-over)
-3. **[The screen](#screen)**: [🧭 What now?](#what-now) · [🖼️ The picture and the 🗺️ world map](#the-picture-and-the-world-map) · [🗂️ Area window](#area-window) · [History chart](#history-chart)
+3. **[The screen](#screen)**: [🧭 What now?](#what-now) · [🖼️ The picture and the 🗺️ world map](#the-picture-and-the-world-map) · [🗂️ Area window](#area-window) · [History chart](#history-chart) · [📜 Company chronicle](#company-chronicle) · [🎮 Minigames](#minigames)
 4. **[Clients and their protection](#clients)**: [Clients and tiers](#clients-and-tiers) · [Protection plan per client](#protection-plan-per-client) · [🏛️ Sovereign clients](#sovereign-clients) · [🚚 Onboarding projects and Project SEs](#onboarding-projects-and-project-ses) · [🖥️ Self-service portal](#self-service-portal) · [🛡️ Ransomware guarantee](#ransomware-guarantee) · [🏅 Premium SLA](#premium-sla)
 5. **[Services](#services)**: [🖥️ Disaster Recovery as a Service](#disaster-recovery-as-a-service) · [☸️ Container backup](#container-backup) · [🪪 Identity Directory backup](#identity-directory-backup) · [📇 SaaS and endpoint backups](#saas-and-endpoint-backups) · [✉️ CloudOffice backup](#cloudoffice-backup)
 6. **[Infrastructure and energy](#infra)**: [Infrastructure](#infrastructure) · [📦 Procurement](#procurement) · [⚡ Energy and ecology](#energy-and-ecology)
@@ -29,17 +29,19 @@ You run **Nightshift Backup**, a backup service provider. Clients pay per TB and
 
 Download the HTML file of the game (`backup-tycoon.html`) and open it in a browser: a double-click is enough. It needs no installation and no internet. The game was tested in Safari and Edge. Best score, achievements, colour theme, setup and the running game are saved in the browser.
 
-On the start screen:
+The start screen explains your job in three points on the left and sets up the new company on the right. Below, the big buttons start or continue a game:
 
-- **OPEN FOR BUSINESS** starts the game.
-- **SCENARIOS & SETUP** picks the scenario and the rules.
-- **▶ CONTINUE** goes on with the saved game (see Saving).
-- **ACHIEVEMENTS** shows the 45 achievements and, above them, the 🏅 medals (see below).
+- **OPEN FOR BUSINESS** (with a saved game: **NEW GAME**) starts the game at once, with the scenario named on the button.
+- **SCENARIO & SETUP** lets you choose the scenario and change the settings first (see [Scenarios and setup](#scenarios-and-setup)).
+- **🎓 TUTORIAL** (5 minutes) opens a short introduction. START TUTORIAL starts a new company. If you have an autosave, you can export it or cancel before the tutorial replaces it.
+- **Your first storage** picks what you start with: a performance rack or a hardened repository (see [Rack or hardened](#rack-or-hardened)).
+- **▶ CONTINUE** goes on with the saved game. The button shows its day and clients (see Saving).
+- **ACHIEVEMENTS** shows the 47 achievements and, above them, the 🏅 medals (see below).
 - **HOW TO PLAY** shows the short guide, also during the game via ❓ at the top right. Its chapters sit on buttons at the top: BASICS, CLIENTS, THREATS, STAFF, MONEY, HARDWARE & ENERGY, CLOUDOFFICE, WORLD & OPTIONS, and ALL for everything at once; the game remembers the last one. Tables compare what is easier to compare side by side: the copies (H, D, C …), the add-ons (R, K, E, I), the tiers, the three CloudOffice packages and the ways tenants move up.
 
 <details><summary>🏆 Achievements and 🏅 medals</summary>
 
-A few of the 45 achievements:
+A few of the 47 achievements:
 
 - 🌐 Follow the sun: meet a multinational's terms.
 - 📜 Compliance champion: 3 laws in force, 10 or more clients they apply to, all compliant.
@@ -59,7 +61,7 @@ A few of the 45 achievements:
 
 1. Secure proxy and rack space first, then sign. The lead shows the size.
 2. For your first Silver clients the cloud is enough: nothing to buy, offsite and immutable.
-3. Buy a hardened repository early. With H the backup itself is immutable, restores stay fast, and admin mistakes cannot hurt it. Keep the lock at least as long as the client wants.
+3. Start with a hardened repository, or get one early: → 🛡️ HARDENED in HARDWARE converts a rack. With H the backup itself is immutable, restores stay fast, and admin mistakes cannot hurt it. Keep the lock at least as long as the client wants.
 4. Buy a recovery lab before your first Gold client, or the tier is not met.
 5. Hire a second and third engineer before the first season arrives.
 6. The second data centre pays off once you have several healthcare, finance or legal clients.
@@ -78,6 +80,7 @@ A few of the 45 achievements:
 | 🔔 / 🔕 QUIET | off by default. On: ransomware your rules take care of (restore point rule NEWEST, or no restore point to pick) makes no alarm and does not stop the clock: one yellow line in the event log (the attack and the restore point together) and a soft sound. A restore point to pick, an infected point, no clean copy, a war room or a restore that will be late still sound the alarm. The "follow the sun" and "on call" lines are left out |
 | 💾 | export the game to a file |
 | 🌍 | the regions overview: every region side by side (site, clients, data, revenue, profit of the site, happiness, capacity, open incidents, CloudOffice, insurance, DATA INSIGHT, campaign) |
+| 📜 | the company chronicle: the longest clients, the records, the milestones and the anniversaries (see [📜 Company chronicle](#company-chronicle)) |
 | 🔊 🔉 🔇 / ☀️ | sound: ALL (every sound, at most one every 2 seconds, the most important first), IMPORTANT (the default: only alarms, bad news and big wins) or OFF, kept in this browser / light or dark theme (the light one a soft, slightly warm white with darker green and yellow, easier on the eyes in long sessions) |
 | `Esc` or ✕ (top right) | closes a window such as HOW TO PLAY, the bank, the setup or the achievements, and the ⓘ window. Decision cards must be answered |
 
@@ -115,7 +118,8 @@ At normal speed a game day lasts 5 seconds (adjustable in the setup). Nearly eve
 ### Saving
 
 - The game saves itself in the browser at the end of every day. On the start screen, **▶ CONTINUE** shows the day and the cash of the saved game and goes on from there, with the clock paused.
-- **NEW GAME** (or OPEN FOR BUSINESS) replaces the saved game. Game over deletes it.
+- If you have an autosave, **NEW GAME**, the tutorial, scenarios, challenges and **IMPORT SAVE** ask before replacing it. Check the day, client count and cash. For imports you also see the incoming figures.
+- **EXPORT SAVE** downloads the current autosave and leaves the question open. Check the download, then choose **REPLACE & START** or **REPLACE & IMPORT**. **CANCEL**, × or Esc takes you back with your save intact. Game over still deletes the autosave.
 - **💾** at the top right exports the game to a file (`backup-tycoon-v2.0.0-day-143.json`). **📂 IMPORT SAVE** on the start screen loads such a file, for example in another browser or on another computer.
 - Saved games from version 1.0.13 on load in every later version. The start screen says when a saved game is from an older version: CONTINUE converts it, and the original stays in the browser as a backup (`backuptycoon.save.bak`). When the browser storage is full (Safari allows about 5 MB), that backup is removed to make room. A saved game is packed: the clients and the history column by column with only what changes from one to the next, fewer decimals in the history, the hardware ages as runs (a company of 11,000 clients: a file of 2.3 instead of 4.6 MB). Older saved games still load; one written by this version does not open in an older one. An exported file is not changed either.
 - Older saved games (before 1.0.13) and saved games from a newer version cannot be loaded. The start screen and IMPORT SAVE say why.
@@ -127,16 +131,29 @@ At normal speed a game day lasts 5 seconds (adjustable in the setup). Nearly eve
 
 | Scenario | What is different |
 |---|---|
-| 🚀 Start-up | the standard: $20,000, one rack, one proxy, one engineer |
+| 🚀 Start-up | the standard: $20,000, one rack or hardened repository, one proxy, one engineer |
 | 🏥 Hospital district | healthcare clients only, 30% more attacks; they want their offsite copy in a second data centre (one unit from the start), most from abroad keep their data in their region |
 | 🏦 Bought on credit | $10,000 starting cash, a $120 instalment every day from day 31 to day 230 |
 | 🧹 Inherited mess | six lukewarm clients (happiness 55) without an offsite copy, old racks due around day 30, 60 and 90 (proxies 45 and 75), a poor reputation, $14,000 |
 | 🏛️ Sovereign provider | headquarters in Switzerland, 60% of the prospects sovereign (🏛️), the cloud 20% dearer, one unit in the second data centre from the start, CLOUD Act headlines; target $500,000 |
-| ☠️ Ransomware wave | attacks rise to twice the usual over the first 60 days, clients pay 20% more, a hardened repository from the start |
+| ☠️ Ransomware wave | attacks rise to twice the usual over the first 60 days, clients pay 20% more, an extra hardened repository from the start |
 | 🕌 Gulf start | headquarters Middle East, cheap power, PDPL in force from day 1, aggressive competitors; target $500,000 |
 | 🏢 Scale-up | day 300, 40 clients on two sites (headquarters and North America, or Europe) with their hardware, 4 engineers, an analyst, two sales reps, $2,000,000; target $50,000,000 |
 
-The setup lets you choose your headquarters (Europe, North America, Asia-Pacific, Switzerland, Middle East or South America) and change starting cash, attack frequency, data growth, the competitors, site disasters, a board of directors (off by default), cloud outages (off by default), cloud prices, how many key accounts you may hold, client fates, CloudOffice backup, regulation, picking the restore point, the rush periods, hardware delivery, the length of a day and the target.
+The window has two steps: choose a scenario or a challenge on the left, then change its settings on the right. The settings are on eight tabs, each with a short explanation; ⓘ tells you more.
+
+| Tab | What you set there |
+|---|---|
+| 🚀 START | headquarters, starting cash, first storage, length of a day, tips, target valuation |
+| 🛡️ THREATS | ransomware attacks, picking the restore point, site disasters, attacks on you, cloud outages, sea cable cuts |
+| 🤝 CLIENTS | data growth, leads, key accounts, rush periods, client fates, tenders, rescue calls, survey |
+| 🦊 COMPETITORS | how strong they are, their personality, newcomers, the global giant, the arch-rival |
+| 💰 MONEY | contract pricing, taxes, cloud prices, ticket fees, economy, stock market |
+| 🗄️ TECHNOLOGY | hardware delivery, software generations, CloudOffice, CRM, DevOps and endpoint backup |
+| 📜 LAW & ENERGY | regulation, privacy requests, energy, energy crises, power shortages |
+| 🧑‍🔧 TEAM & STORY | the team with faces, labour market, AI agents, board of directors, stories, minigames |
+
+What you change is marked in yellow, and its tab shows the number. **RESET** goes back to the settings of the scenario, **START THIS GAME** starts. The line at the bottom tells you whether the rules count for the best score and for achievements.
 
 **Cloud prices: negotiable.** With this setup option the cloud card gets a NEGOTIATE button for the standard cloud and for the archive tier. Without it, only the provider changes its prices, as before.
 
@@ -171,13 +188,14 @@ The bank window 🏦 has **⚙️ GAME OPTIONS**: some setup options can be chan
 | Energy and ecology | from the next day; Power shortages and Energy crises need it and go off with it |
 | Energy crises | three buttons: OFF, EU + CH (only the price crisis in Europe and Switzerland) or EVERY REGION; OFF ends a running crisis at once and counts as switching off |
 | Board of directors | on or off; letting it replace you stays on its card |
+| [Minigames](#minigames) | takes effect immediately and keeps the run eligible for scores and achievements either way |
 | Ticket fees | from the next ticket; switching to capped does not count as easier |
 | Several leads a day | from the next day |
 | CloudOffice support costs | from the next day; needs CloudOffice |
 | Mega tenders, An arch-rival, Rescue calls, Harder late game | from the next day; rescue calls off in games from before 7.17.0, harder late game before 7.18.0; off in games from before 7.14.0, the first mega tender about 30 days after switching on, the rival from day 365 and 100 clients |
 
 - **Switching on** is fine: the run still counts for the best score and the achievements.
-- **Switching off** makes the game easier: from then on the run no longer counts (the window and the bank say so).
+- **Switching off** a difficulty option disqualifies the run. The window lists the exceptions, including Minigames.
 - When a run does not count, the line under the scenario name says why: cheats, an option switched off in the run, or easier setup rules (more starting cash, calm attacks, no competitors, no site disasters, no taxes, energy, newcomers or global giant).
 - Headquarters, starting cash, competitors, attack strength, CloudOffice and the length of a day stay as set up.
 
@@ -185,7 +203,21 @@ The bank window 🏦 has **⚙️ GAME OPTIONS**: some setup options can be chan
 
 ### 🎓 Tutorial, tips and the year in review
 
-- **Scenario 🎓 Tutorial:** a guided start in 9 steps (sign a client, hardware, the clock, more clients, a second engineer, prices, the client table, ransomware, goals). A box at the bottom shows the step, the button to press blinks, and a step moves on by itself once done (NEXT, SKIP STEP, END TUTORIAL). Attacks are calm (−40%), and until the tutorial ends only the HARDWARE, STAFF and CLOUD tabs show. Tips are on.
+**🎓 Tutorial 2.0** takes about five minutes. Each of the ten steps highlights one control and explains why it matters. You can also choose Tutorial under SCENARIO & SETUP to adjust the options.
+
+1. Choose your first storage, 🗄️ RACK or 🛡️ HARDENED. Then sign Maple Books: your storage and proxy cover its 10 TB.
+2. Open HARDWARE and buy one **Tape pack + vault**.
+3. Close HARDWARE and press ▶. The game pauses after delivery, or after one day with instant delivery.
+4. Click **T** in the client row. Maple Books has no wish for the cloud, so its second copy goes on your own tape. In **PLAN**, green means active and yellow means waiting for capacity.
+5. Check **PROFIT / DAY**. One contract may not cover daily wages and upkeep. Sign Pine Studio, a Silver client that prefers the cloud and needs an offsite copy.
+6. Check the daily cost of the green **C**. In **NEEDS**, a green ✓ marks a requirement you meet. A red ✗ can lower **HAPPY** and put renewal at risk.
+7. Look at **D**, the second data centre, compared with tape and cloud. There is nothing to buy in these two steps.
+8. Open STAFF and hire a second restore engineer.
+9. In INCIDENTS, start **PRACTICE · CYBER FORENSICS**. Inspect the logins and choose the newest clean backup. A wrong answer costs nothing. Use HINT or try again. This exercise works even with Minigames switched off.
+10. Open **WHAT NOW?** to see priorities and optional lessons, or press FINISH. Check the storage and proxy capacity before taking on more clients: one proxy moves 60 TB. Three clients bring the first GOALS bonus of $2,000. Then aim for **5 clients** and a positive **PROFIT / DAY**.
+
+The contracts, order and hire stay with the company. The practice attack leaves live incidents, money, reputation and the free forensics cooldown untouched. SKIP STEP passes a step. END TUTORIAL opens the remaining areas and lets you keep playing. **With the default calm attacks, the entire run is excluded from the best score and achievements**, even after you finish or skip the guide. If you change the tutorial rules in SETUP, check the score notice before starting. The tutorial leaves your own setup alone: the next NEW GAME uses it. First-time tips wait until the guide ends.
+
 - **Option 💡 Tips** (off by default, also in ⚙️ GAME OPTIONS): a short card, once, the first time something new happens: ransomware, a contract not met, full hardware, tired engineers, a poaching attempt, a rush period, a law, a key account, CloudOffice, cash below zero, an attacker campaign. NO MORE TIPS switches them off.
 - **Option 📅 Year in review** (off by default): every 360 days a card with a title for the year (a year of growth, of storms, a hard or a steady year), revenue and profit a day as averages, clients, valuation, reputation, engineers, ransomware attacks (backup and CloudOffice), data losses, late restores, file tickets and missions, each against the year before, the 🛟 close calls, counted when the data is back (restores done, restores finished on the last day of the SLA, data losses stopped by locked copies because the open ones were wiped or infected, clients saved by tape alone, and the data-loss penalties that did not come; older years have none), the biggest new client, the industry-report place, and the high points (new sites, research, restores, no data loss) and low points (data losses, late restores, hijacks, break-ins, reputation down). 📅 YEAR IN REVIEW in the FINANCE window shows every past year again.
 
@@ -285,6 +317,15 @@ Late in the game you can end the run on a high note, or play on. The bank window
 
 ### 🧭 What now?
 
+**🎓 LEARN** works in any running game. Each lesson pauses the clock for two practice decisions, explains the answers and shows where to find the feature. Try any topic early or replay it later. The game saves completed lessons. When you reach these client counts, the event log recommends a lesson without opening a window.
+
+| Clients | Lesson | What you practise |
+|---|---|---|
+| 10 | Finance | Calculate the margin on a contract and spot a loss after overhead. |
+| 25 | Automation | Choose a restore rule and understand what happens if a scan finds malware. |
+| 50 | Security | Protect a copy offline and verify a restore. |
+| 100 | AI | Assign CloudOffice support and plan cover during training. |
+
 The 🧭 button at the top opens a short list: the five most urgent things today, red first, each with a button that takes you there (the tab, the filter, the bank, FINANCE or FIX LAW GAPS). It looks at negative cash, a saved game that fails, full sites and clients waiting for capacity, an energy crisis at a site that lacks protection (with a button for the protection that helps most, e.g. *🥶 Grid freeze at North America until day 512: no 🛢️ generator → BUY GENERATOR*), exhausted engineers, attacks and unhappy clients, law gaps, a rush with too few engineers, late onboarding, a suspended certificate, CloudOffice trouble, leads waiting for you, add-on wishes, the advisor's best tips, an IPO that is possible, and the guidance and results of the stock market. Nothing urgent: it says so.
 
 <a id="the-picture-and-the-world-map"></a>
@@ -360,6 +401,49 @@ STORAGE shows what a change to the plans does: switch offload (O) on and the rac
 
 Buying hardware is not included, so a site that has just bought racks does not look worse than it is. A site's CloudOffice platform counts for that site: what tenants and clients pay for it, and its licences and hyperscaler rent.
 
+<a id="company-chronicle"></a>
+
+### 📜 Company chronicle
+
+The 📜 button at the top opens the story of your company. It is written as you play.
+
+- **🤝 The longest clients:** the ten clients that have been with you longest, with the day they signed, their years with you, their tier and their data.
+- **🏆 Records:**
+  - the biggest restore that went well (after ransomware or a site disaster)
+  - the dearest damage, a data loss or a late restore, before insurance
+  - the biggest client, the most clients at once and the highest valuation
+  - the best year by profit
+- **📅 Milestones**, each with its date: the first client, the first Gold client, 10, 100, 1,000 and 10,000 clients, every new site, the first CloudOffice platform, the first AI agent, going public, valuations of $1M, $1B and $10B, and the title of every year in review. Each new milestone also gets a 🌟 line in the log (filter BIG).
+- **🎂 Anniversaries:**
+  - The company turns 5, 10 and 20 years old with a card.
+  - A client that has been with you for 5, 10 or 20 years gains 3 happiness; one log line a day names them.
+  - The window lists the anniversaries of the next 90 days.
+
+<details><summary>Games started before the chronicle</summary>
+
+The chronicle starts on the day such a game is loaded. What the game knows the day of keeps it: the day your longest client signed, the company's anniversaries, the first client to reach 5, 10 or 20 years and the years in review. Milestones reached earlier without a known day are listed as "before the chronicle". The records start with the values of that day.
+
+</details>
+
+<a id="minigames"></a>
+
+### 🎮 Minigames
+
+Look for 🎮 next to a decision or a piece of equipment. The clock pauses only when you open a puzzle. Use **HINT** or try again as often as you like. **AUTO · SKIP** or **Esc** takes you back without the bonus. You still choose whether to restore, rent a line or send a team. Automatic rules keep working without stopping for a puzzle.
+
+| Game | When to play | What you can earn |
+|---|---|---|
+| **Cyber Forensics** | In INCIDENTS, when choosing a ransomware restore point manually. Match the first successful login to the newest clean copy. | An immediate, free report, once every 90 days across the company. The 90 days start when you open a case; you can open the same case again. If no clean copy survived, the report tells you. |
+| **Cyber Forensics with NEWEST** | Every 180–360 days with automatic restore points active, look in INCIDENTS for a 30-day offer. Find the earlier of two successful logins and the newest clean copy. | +1 reputation, up to 100. Skipping or ignoring the offer has no penalty. |
+| **Data Center Puzzle** | In HARDWARE for 30 days after a manual rack, hardened or object storage delivery (not after procurement or a playbook rule buys). Fit five devices into two racks within the power and cooling limits. | 5% extra capacity for these storage types at that site for 180 days. Bonuses do not stack. The log warns you 15 days before the end and names storage that would be too full. |
+| **Network Routing** | On the cable cut card, pick two relays that meet the bandwidth and delay limits. | Half-price detour for this cut, even if you rent it later. |
+| **Rescue Mission** | On a rescue call, put four services in recovery order before sending a team. | 10 percentage points more chance of success for either team, up to 100%. |
+| **AI Training** | Beside an active agent who needs experience, answer three questions. | Once per level, up to 30 practice days or 10% of the required jobs. You still pay for training and wait for it to finish. |
+
+**NEWEST** keeps restoring immediately. The review uses the timeline and surviving restore points from an earlier attack. If no suitable attack occurred, a labelled practice case takes its place. Only days with Minigames and NEWEST enabled count towards the next offer. Loading a save keeps the countdown.
+
+Minigames start on in new games. To enable them in an older save, open 🏦 → **GAME OPTIONS** → **COMPANY AND STORY** → **Minigames**.
+
 <sub>[↑ Back to contents](#contents)</sub>
 
 <a id="clients"></a>
@@ -428,7 +512,37 @@ In the client table you switch copies on and off for each client. Green = active
 
 In the game, **HOW TO PLAY** (❓ at the top right or on the start screen) has the same flow as a sandbox: switch H, C, O, A, T, D (twice for D🔒) and V on and off and change the lock period, and it shows the 3-2-1-1-0 lights, the chance of a data loss per attack, what a site disaster does, and the storage needed. Nothing in your running game changes.
 
-Every backup passes the proxy and lands on **one** primary: the performance rack, or the hardened repository for clients with **H**. H is not an extra copy, it is where the backup itself lives. If the hardened repository is full, the backup falls back to the rack and H shows yellow. All further copies (D, C, T) are made from that primary.
+Every backup passes the proxy and lands on **one** primary: the performance rack, or the hardened repository for clients with **H**. H is not an extra copy, it is where the backup itself lives. If the hardened repository is full, the backup falls back to the rack, H shows yellow and the log says so (once in 30 days per site). All further copies (D, C, T) are made from that primary.
+
+<a id="rack-or-hardened"></a>
+
+**🗄️ Rack or 🛡️ hardened?** Both cost the same to buy.
+
+| | Performance rack | Hardened repository |
+|---|---|---|
+| Ransomware | wiped in half of all attacks | locked, stays |
+| Restore | fast | fast |
+| Running cost per unit | $8 a day | $10 a day |
+| Space | 1.5 × client data | 1.5 × to 1.95 ×, by lock period |
+
+- **At the start** you choose which of the two you begin with, on the start screen or under SCENARIO & SETUP. Scenarios with their own hardware (Inherited mess, Scale-up, Rescue) ignore the choice.
+- **→ 🛡️ HARDENED** on the rack card in HARDWARE converts racks at once, for a quarter of the price of a new hardened repository ($1,000 at the start).
+  - The newest racks go first. The backups on them move along, and their clients get H.
+  - Locked backups can need more room. If a client would lose its place, nothing is converted and nothing is paid.
+
+**New clients: STANDARD or 🏠 LOCAL FIRST.** The switch above the client list is free and there from the first day. It sets the plan of **new** clients; the ones you have keep theirs.
+
+| New client | STANDARD | 🏠 LOCAL FIRST |
+|---|---|---|
+| Main backup | rack; H for Gold where there is room | H for everyone |
+| Likes the cloud ☁️ | C where the tier needs an offsite copy | C, for every tier |
+| Offsite copy of the others (Silver, Gold) | C, or D when it is wished and has room | D when it is wished and has room, else T |
+
+- With LOCAL FIRST a copy without room waits and never goes to the cloud. The log names what is missing; BUY WHAT IS MISSING in HARDWARE buys it.
+- Upgrades to a higher tier follow the switch too. Key accounts keep their own terms, sovereign clients never get the cloud.
+- A game that starts with a hardened repository starts with LOCAL FIRST. You choose second copies later, client by client: cloud, tape or a second data centre. Older saves stay on STANDARD.
+- 📋 PLAN TEMPLATES (from 30 clients) allow finer rules and replace the switch while they are on.
+- To take clients you already have out of the cloud, use 🏢 COULD GO LOCAL.
 
 | Button | Copy | Ransomware | Site disaster | Restore |
 |---|---|---|---|---|
@@ -1713,7 +1827,7 @@ A rule answers at once, without a card and without a pause, and the log sums it 
 
 #### 🌍 Regions
 
-There are four regions. In the setup you pick where your **headquarters** is (Europe by default); the other three are expansions.
+There are six regions. In the setup you pick where your **headquarters** is (Europe by default); the other five are expansions.
 
 <details><summary>Every region in detail</summary>
 
