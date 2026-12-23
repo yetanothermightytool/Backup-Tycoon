@@ -13017,10 +13017,11 @@ const MAP_LAND = [
   [[109, 1], [117, 7], [119, 1], [116, -4], [110, -3]],
   [[44, -25], [47, -25], [50, -15], [49, -12], [44, -16]],
   [[172, -34], [178, -38], [174, -41], [168, -46], [172, -41]]];
-/* where a region sits: p the real place, n its marker, left: on the big map its icons go to the left (Switzerland and Europe lie too close for two markers) */
-const MAP_REG = { eu: { p: [10, 50], n: [26, 57] }, ch: { p: [8, 46.8], n: [-18, 42], left: 1 }, am: { p: [-97, 39], n: [-100, 42] }, sa: { p: [-58, -15], n: [-58, -15] }, me: { p: [48, 25], n: [53, 22] }, ap: { p: [110, 12], n: [112, 18] } };
+/* where a region sits: p the real place, n its marker (Switzerland and Europe lie too close for two markers) */
+const MAP_REG = { eu: { p: [10, 50], n: [26, 57] }, ch: { p: [8, 46.8], n: [-18, 42] }, am: { p: [-97, 39], n: [-100, 42] }, sa: { p: [-58, -15], n: [-58, -15] }, me: { p: [48, 25], n: [53, 22] }, ap: { p: [110, 12], n: [112, 18] } };
 const MAP_BOX = { lon: [-170, 180], lat: [-55, 78] };
 const MAP_AR = 1.73;   /* width to height of the map, kept in any box */
+const BIG_AR = 1.86;   /* the big map: never wider than this for its height, the rest is open sea */
 const MAP_L = [['load', 'LOAD', 'How full the hardware of each site is: the ring around the marker', '◔'], ['atk', '☠️ ATTACKS', 'Ransomware running at a site: a red pulse and the number', '☠️'], ['thr', '🎯 THREATS', 'Ransomware attacks in the last 30 days, also at CloudOffice, against what would hit without your security: a green glow below 10%, amber below 30%, red above, the larger the more; 🎯 a campaign of attackers who learn against the site', '🎯'], ['crisis', '⚡ CRISES', 'What is going on: the chip war, a hardware shortage, the economy, energy crises, cloud outages, supply-chain attacks and story arcs in a list at the top left; a ring around a region in trouble', '⚡'],
   ['lead', '📨 LEADS', 'Open leads: a dot runs from where the client comes from to the site its data would go to', '📨'], ['office', '✉️ OFFICE', 'CloudOffice platforms and their users', '✉️'], ['camp', '📣 CAMPAIGNS', 'Marketing campaigns running in a region', '📣'], ['team', '👥 TEAM', 'The squad of each site: the bar is its people against its share, its colour the fatigue; 🧲 how many may be poached', '👥']];
 const mapLs = () => MAP_L.filter(L => L[0] !== 'team' || teamOn());
@@ -13069,7 +13070,7 @@ function mapTip(I) {
   return g.icon + ' ' + g.name + (I.hq ? ' (HQ)' : '') + ': ' + n1c(I.n) + ', ' + tbTxt(I.tb, 'c') + ', site ' + I.fill + '% full' + (I.hh.txt ? ' (' + I.hh.txt + ')' : '') + (I.atk ? ', ' + I.atk + ' ransomware restore' + (I.atk === 1 ? '' : 's') + ' running' : '') + (I.thr ? ', ' + I.thr + ' attack' + (I.thr === 1 ? '' : 's') + ' in 30 days (' + thrPct(I.reg) + '% of what would hit without your security)' : '') + (I.cp ? ', a campaign against this site' : '') +
     (I.ec ? ', ' + I.ec.name.toLowerCase() + ' until day ' + I.ec.until : '') + (I.fi ? ', site disaster on day ' + I.fi.day + (I.fi.n ? ' (' + I.fi.n + ' rebuild' + (I.fi.n === 1 ? '' : 's') + ' running)' : '') : '') + (I.hq ? bigTip() : bunkerOn() ? ', 🏔️ site disasters half as often (bunker data centre)' : '') + (I.cb ? ', ' + cblLine(I.cb)[2] + ' cut until about day ' + I.cb.until + (I.cb.rent ? ' (detour rented)' : '') : '') + (I.reg === 'me' && afrLv() ? ', ' + n1c(afrCli().length) + ' in ' + (afrLv() === 2 ? 'Africa' : 'Egypt') : '') + (steveOn() && I.st === S.steve.site ? ', 🧑‍💻 Steve Heart until day ' + S.steve.until : '') + (I.co ? ', cloud outage' : '') + (I.cr ? ', the press asks questions' : '') + (I.p ? ', CloudOffice ' + NF.format(Math.round(I.users)) + ' users' : '') + (I.camp > 0 ? ', campaign ' + Math.round(I.camp * 100) + '%' : '') + (I.tm ? ', squad ' + I.tm.have + ' of ' + Math.round(I.tm.need) + ' (fatigue ' + Math.round(I.tm.tired * 100) + '%' + (I.tm.risk ? ', ' + I.tm.risk + ' may be poached' : '') + ')' : '') + '. Click: everything about the region';
 }
-/* 9.7.0: sea and land with round coasts and a glow, painted once per size and theme and then only copied into the frame */
+/* 9.7.0: round coasts, painted once per size and theme and then only copied into the frame */
 const MAP_G = {};
 function mapPath(g, p, X, Y) {
   const n = p.length, q = p.map(a => [X(a[0]), Y(a[1])]), t = 0.17; g.beginPath(); g.moveTo(q[0][0], q[0][1]);
@@ -13077,8 +13078,8 @@ function mapPath(g, p, X, Y) {
   g.closePath();
 }
 /* 9.8.0: distance to water inside the land mask. Two passes, only when the
-   control centre background changes. The fade is 16 CSS pixels at any density. */
-function mapCoast(mask, data, w, h, k, light) {
+   control centre background changes. The fade is given in CSS pixels, the same at any density. */
+function mapCoast(mask, data, w, h, k, light, fade = 16) {
   const d = new Float32Array(w * h), diag = Math.SQRT2;
   for (let i = w + 1; i < d.length - w - 1; i++) {
     if (mask[i * 4 + 3] >= 128) d[i] = Math.min(d[i - 1] + 1, d[i - w] + 1, d[i - w - 1] + diag, d[i - w + 1] + diag);
@@ -13087,28 +13088,30 @@ function mapCoast(mask, data, w, h, k, light) {
   for (let i = d.length - w - 2; i > w; i--) {
     if (!d[i]) continue;
     d[i] = Math.min(d[i], d[i + 1] + 1, d[i + w] + 1, d[i + w + 1] + diag, d[i + w - 1] + diag);
-    const px = d[i] / k; if (px >= 16) continue;
-    const edge = clamp((1.3 - px) * k + 1, 0, 1), a = 0.72 * (1 - px / 16) ** 2;
+    const px = d[i] / k; if (px >= fade) continue;
+    const edge = clamp((1.3 - px) * k + 1, 0, 1), a = 0.72 * (1 - px / fade) ** 2;
     for (let c = 0; c < 3; c++) { const j = 4 * i + c; data[j] = (data[j] * (1 - a) + glow[c] * a) * (1 - edge) + line[c] * edge; }
   }
 }
-function paintBigGround(g, W, H, { X, Y }, k) {
+/* both maps look alike: open sea, a grid and the green coast; the small one has a narrower fade */
+function coastGround(g, W, H, { X, Y }, k, fade) {
   const w = Math.round(W * k), h = Math.round(H * k);
   g.fillStyle = '#fff';
   for (const p of MAP_LAND) { mapPath(g, p, X, Y); g.fill(); }
   const mask = g.getImageData(0, 0, w, h).data;
   g.fillStyle = LIGHT ? '#eff5f8' : '#060f1c'; g.fillRect(0, 0, W, H);
   g.strokeStyle = LIGHT ? 'rgba(40,90,130,.095)' : 'rgba(119,175,202,.105)'; g.lineWidth = 0.7; g.beginPath();
-  for (let i = -150; i <= 180; i += 30) { g.moveTo(X(i), 0); g.lineTo(X(i), H); }
-  for (let i = -60; i <= 90; i += 30) { g.moveTo(0, Y(i)); g.lineTo(W, Y(i)); }
+  for (let i = -330; i <= 360; i += 30) { const x = X(i); if (x > 0 && x < W) { g.moveTo(x, 0); g.lineTo(x, H); } }
+  for (let i = -90; i <= 120; i += 30) { const y = Y(i); if (y > 0 && y < H) { g.moveTo(0, y); g.lineTo(W, y); } }
   g.stroke();
-  if (mask) { const pixels = g.getImageData(0, 0, w, h); mapCoast(mask, pixels.data, w, h, k, LIGHT); g.putImageData(pixels, 0, 0); }
+  if (mask) { const pixels = g.getImageData(0, 0, w, h); mapCoast(mask, pixels.data, w, h, k, LIGHT, fade); g.putImageData(pixels, 0, 0); }
 }
+function paintBigGround(g, W, H, B, k) { coastGround(g, W, H, B, k, 16); }
 /* Label anchors in the control centre. Dotted leaders point to the actual sites. */
 const BIG_POS = { eu: [.572, .19], am: [.225, .345], ch: [.425, .34], ap: [.827, .479], sa: [.325, .7], me: [.604, .49] };
 const BIG_NARROW = { eu: [.63, .34], am: [.15, .36], ch: [.39, .36], ap: [.85, .54], sa: [.30, .73], me: [.59, .69] };
 /* Keep text legible where a label crosses the bright coast or a lead. */
-function bigLabels(g, W, nx, ny, r, reg, D, icons, txt, P, soft) {
+function bigLabels(g, W, mapW, nx, ny, r, reg, D, icons, txt, P, soft) {
   const compact = W < 720, size = compact ? 10 : 12, font = size + 'px monospace', bold = 'bold ' + font;
   const bg = LIGHT ? 'rgba(244,249,252,.95)' : 'rgba(7,20,36,.94)';
   const panel = (x, y, w, h) => { g.fillStyle = bg; g.fillRect(x, y, w, h); };
@@ -13133,7 +13136,7 @@ function bigLabels(g, W, nx, ny, r, reg, D, icons, txt, P, soft) {
   const widths = icons.map(([t]) => (g.measureText(t).width || size) + 3), iw = widths.reduce((a, b) => a + b, 0);
   const width = Math.max(iw, g.measureText(office).width || 0);
   if (width) {
-    const room = Math.min((left ? nx : W - nx) - gap - 5, W * .20 - 2 * gap);
+    const room = Math.min((left ? nx : W - nx) - gap - 5, mapW * .20 - 2 * gap);
     const side = width <= room, x = side ? (left ? nx - gap - width : nx + gap) : clamp(nx - width / 2, 5, W - width - 5);
     const y = side ? ny - 13 : ny - gap - 6 - (office ? 16 : 0);
     panel(x - 3, y - 13, width + 6, office ? 34 : 18);
@@ -13143,17 +13146,7 @@ function bigLabels(g, W, nx, ny, r, reg, D, icons, txt, P, soft) {
   }
   if (D.open && mapL('camp') && D.camp > 0) txt('📣', nx + (left ? gap : -gap - size), ny - r + 3, font);
 }
-function paintGround(g, W, H, top, B, big, k) {
-  if (big) return paintBigGround(g, W, H, B, k);
-  const { y0, h, X, Y } = B, grad = (a, b) => { const z = g.createLinearGradient(0, y0, 0, y0 + h); z.addColorStop(0, a); z.addColorStop(1, b); return z; };
-  g.fillStyle = LIGHT ? grad('#e2ebf2', '#cfdfeb') : grad('#0a1830', '#050b1a'); g.fillRect(0, top - 2, W, H - top + 2);
-  g.strokeStyle = LIGHT ? 'rgba(40,80,120,0.09)' : 'rgba(120,180,255,0.07)'; g.lineWidth = 1; g.beginPath();
-  for (let lo = -330; lo <= 330; lo += 30) { const x = X(lo); if (x > 0 && x < W) { g.moveTo(x, top - 2); g.lineTo(x, H); } }
-  for (let la = -60; la <= 90; la += 30) { const y = Y(la); if (y > top - 2 && y < H) { g.moveTo(0, y); g.lineTo(W, y); } } g.stroke();
-  g.lineJoin = 'round'; for (const [lw, al] of [[6, 0.12], [3, 0.2]]) { g.lineWidth = lw; g.strokeStyle = LIGHT ? 'rgba(255,255,255,' + (al * 2.2).toFixed(2) + ')' : 'rgba(41,140,230,' + al + ')'; for (const p of MAP_LAND) { mapPath(g, p, X, Y); g.stroke(); } }
-  g.fillStyle = LIGHT ? grad('#adc2b2', '#c8d0ae') : grad('#1d4468', '#163350'); g.strokeStyle = LIGHT ? '#83a08d' : '#3f86bd'; g.lineWidth = 0.8;
-  for (const p of MAP_LAND) { mapPath(g, p, X, Y); g.stroke(); g.fill(); } g.lineWidth = 1;
-}
+function paintGround(g, W, H, top, B, big, k) { if (big) paintBigGround(g, W, H, B, k); else coastGround(g, W, H, B, k, 6); }
 function mapGround(g, W, H, top, B, big) {
   const k = big ? Math.max(2, DPR()) : DPR(), key = [W, H, top, LIGHT, k].join('|'), id = big ? 'big' : 'small'; let M = MAP_G[id];
   if (!M || M.key !== key) { const c = M ? M.c : document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); const q = c.getContext('2d'); q.setTransform(k, 0, 0, k, 0, 0); paintGround(q, W, H, top, B, big, k); M = MAP_G[id] = { key, c }; }
@@ -13162,13 +13155,14 @@ function mapGround(g, W, H, top, B, big) {
 function drawMap(top, W, H, s, P, hit, g, big) {
   g = g || cx; const fs = (n, f) => (big ? Math.round(n * 1.5) : n) + 'px ' + (f || 'monospace');
   const w0 = W - 12, h0 = H - top - (big ? 26 : 17), w = Math.min(w0, h0 * MAP_AR), h = Math.min(h0, w0 / MAP_AR), x0 = 6 + (w0 - w) / 2, y0 = top + (h0 - h) / 2;
-  const X = big ? lon => W * (.027 + .94 * (lon + 166) / 347) : lon => x0 + (lon - MAP_BOX.lon[0]) / (MAP_BOX.lon[1] - MAP_BOX.lon[0]) * w;
+  const bw = big ? Math.min(W, H * BIG_AR) : W, b0 = (W - bw) / 2;
+  const X = big ? lon => b0 + bw * (.027 + .94 * (lon + 166) / 347) : lon => x0 + (lon - MAP_BOX.lon[0]) / (MAP_BOX.lon[1] - MAP_BOX.lon[0]) * w;
   const Y = big ? lat => H * (.09 + .85 * (82 - lat) / 135) : lat => y0 + (MAP_BOX.lat[1] - lat) / (MAP_BOX.lat[1] - MAP_BOX.lat[0]) * h;
   const txt = (v, x, y, f, c, al) => { g.font = f || '9px monospace'; g.fillStyle = c || P.text; g.textAlign = al || 'left'; g.fillText(v, x, y); g.textAlign = 'left'; };
   mapGround(g, W, H, top, { x0, y0, w, h, X, Y }, big); const soft = LIGHT ? P.ledDim : '#8fb9d8';
   const I = mapCache();
   const anchors = W < 620 ? BIG_NARROW : BIG_POS;
-  const pos = reg => big ? [W * anchors[reg][0], H * anchors[reg][1]] : [X(MAP_REG[reg].n[0]), Y(MAP_REG[reg].n[1])], rad = reg => big ? (I[reg].open ? (W < 720 ? 16 : 20) : 9) : (I[reg].open ? 7 + Math.min(5, Math.log10(1 + I[reg].n) * 1.8) : 5);
+  const pos = reg => big ? [b0 + bw * anchors[reg][0], H * anchors[reg][1]] : [X(MAP_REG[reg].n[0]), Y(MAP_REG[reg].n[1])], rad = reg => big ? (I[reg].open ? (W < 720 ? 16 : 20) : 9) : (I[reg].open ? 7 + Math.min(5, Math.log10(1 + I[reg].n) * 1.8) : 5);
   /* leads on their way */
   if (mapL('lead')) { let k = 0;
     for (const l of S.leads) { if (l.type || k > 40) continue; const a = originId(l), b = regOfSite(leadSite(l)); if (!MAP_REG[a] || !MAP_REG[b]) continue; k++; const [ax, ay] = pos(a), [bx, by] = pos(b), f = (s * 0.25 + (l.id % 17) / 17) % 1;
@@ -13208,7 +13202,7 @@ function drawMap(top, W, H, s, P, hit, g, big) {
       if (D.ec || D.co || D.fi) { g.strokeStyle = 'rgba(255,140,40,' + (0.55 + 0.3 * Math.sin(s * 3)) + ')'; g.lineWidth = 2; g.setLineDash([4, 3]); g.beginPath(); g.arc(nx, ny, r + (big ? 14 : 10), 0, Math.PI * 2); g.stroke(); g.setLineDash([]); g.lineWidth = 1; } }
     if (steveOn() && D.st === S.steve.site) icon('🧑‍💻');
     if (D.hq && arenaOn()) icon('🏟️'); if (D.open && bunkerOn()) icon('🏔️'); else if (D.hq && S.bunker) icon('🏗️'); if (D.open && ndcHas(D.st, 'base')) icon('🏢'); else if (D.open && ndcRun(D.st)) icon('🏗️');
-    if (big) bigLabels(g, W, nx, ny, r, reg, D, icons, txt, P, soft);
+    if (big) bigLabels(g, W, bw, nx, ny, r, reg, D, icons, txt, P, soft);
     else {
       if (D.open && mapL('office') && D.p) txt('✉️' + mapShort(D.users), nx + r + 4, ny + 8, fs(8), LIGHT ? '#00696f' : '#7fe0e3', 'left');
       if (D.open && mapL('camp') && D.camp > 0) txt('📣', nx - r - 12, ny - r + 3, fs(9, 'serif'));
@@ -13249,7 +13243,7 @@ function showBig() {
   S.regWin = '*';
   const tm = teamOn(), regions = mapCache(), open = HQ.filter(reg => regions[reg].open);
   const row = reg => {
-    const I = regions[reg], G = REGIONS[reg], site = pbBtn('regwin2', G.icon + ' ' + G.ab + (I.hq ? ' ★' : ''), { k: reg, tip: G.name });
+    const I = regions[reg], G = REGIONS[reg], site = pbBtn('regwin2', G.icon + ' ' + G.ab, { k: reg, tip: G.name });
     const label = '<tr><td>' + site + (I.hq ? ' <span class="y">HQ</span>' : '') + '</td>';
     if (!I.open) return label + '<td class="dim" colspan="' + (tm ? 5 : 4) + '">no site</td></tr>';
     const now = [I.atk ? '<span class="r">☠ ' + I.atk + '</span>' : '', I.fi ? '🔥' : '', I.ec ? I.ec.icon : '', I.co ? '🌩️' : '', I.cr ? '📰' : '', I.camp > 0 ? '📣' : ''].filter(Boolean);
