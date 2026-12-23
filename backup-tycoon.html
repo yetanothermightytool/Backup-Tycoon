@@ -206,10 +206,15 @@ button.fb{padding:0 6px;margin:4px 0 2px;font-size:10px;letter-spacing:1px}
 .tutHi{outline:3px solid var(--warn)!important;outline-offset:2px;animation:tutp .9s infinite alternate}
 @keyframes tutp{to{outline-color:transparent}}
 /* the YOUR COMPANY tiles and the area window */
-#tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-button.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:8px 22px 8px 9px;letter-spacing:1px;min-height:52px}
-button.tile span{font-weight:normal;letter-spacing:0;color:var(--fg);font-size:11px;white-space:normal}
-button.tile i.tl{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 6px currentColor}
+#tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:6px}
+button.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:7px 8px 9px 9px;min-height:78px;min-width:0;overflow:hidden}
+button.tile b{font-size:10px;letter-spacing:0;white-space:nowrap}
+button.tile strong{font-size:18px;line-height:1.15;color:var(--strong)}
+button.tile span{font-weight:normal;color:var(--dim);font-size:11px;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+button.tile span.y{color:var(--warn)}button.tile span.r{color:var(--bad)}
+button.tile i.tl{position:absolute;top:27px;right:9px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 6px currentColor}
+button.tile em{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line2)}
+button.tile em u{display:block;height:100%}
 #area{position:fixed;inset:0;background:var(--ovbg);display:none;align-items:center;justify-content:center;z-index:8}
 #area .abox{width:90vw;height:80vh;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--box);border-radius:6px;box-shadow:var(--glow);font-size:13px;line-height:1.5;overflow:hidden}
 #area .ahead{flex:none;padding:12px 16px 4px;border-bottom:1px solid var(--line);max-height:34vh;overflow:auto}
@@ -219,6 +224,26 @@ button.tile i.tl{position:absolute;top:8px;right:8px;width:10px;height:10px;bord
 #area .abody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 #area .apane{overflow:auto;padding:10px 16px;min-width:0}
 #area .apane+.apane{border-left:1px solid var(--line)}
+/* PARTNERS & PRICES has no table on the left: its page takes the whole width, prices and competitors side by side */
+#area .abody.solo{grid-template-columns:minmax(0,1fr)}
+#area .abody.solo .apane+.apane{border-left:0}
+#area .abody.solo #ppPrices{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 28px}
+@media (max-width:1150px){#area .abody.solo #ppPrices{display:block}}
+/* the COMPETITORS window: a card per region */
+.rvG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin:10px 0}
+.rvC{border:1px solid var(--line);border-radius:5px;padding:9px 12px}
+.rvC.all{grid-column:1/-1}
+.rvC h2{display:flex;justify-content:space-between;gap:8px;margin:0 0 5px;font-size:12px}
+.rvC h2 span{letter-spacing:0;color:var(--dim);font-weight:normal;font-size:12px}
+.rvC p{margin:0}
+.rvR{padding:6px 0;border-top:1px solid var(--line2)}
+.rvR .rvT{display:grid;grid-template-columns:minmax(0,1fr) 80px 116px 46px;gap:0 8px;align-items:baseline}
+.rvR .rvT>:nth-child(n+3){text-align:right}
+.rvR .rvB{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between;margin-top:3px;font-size:12px}
+.rvR .rvB>:first-child{flex:1 0 100%}
+.rvC details{margin-top:5px;color:var(--dim);font-size:12px}
+.rvC summary{cursor:pointer}
+@media (max-width:900px){.rvG{grid-template-columns:minmax(0,1fr)}}
 #areaOv td{padding:3px 12px 3px 0;border:0;white-space:normal}
 @media (max-width:1150px){#area .abody{display:block;overflow:auto}#area .apane{overflow:visible}#area .apane+.apane{border-left:0;border-top:1px solid var(--line)}}
 #area .ltabs .tbig{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px}
@@ -228,6 +253,29 @@ button.tile i.tl{position:absolute;top:8px;right:8px;width:10px;height:10px;bord
 .surbar{border:1px solid var(--warn);border-radius:4px;padding:5px 8px;margin:0 0 8px;white-space:normal}
 .surbar.flash{animation:surfl .5s ease-in-out 4 alternate}
 @keyframes surfl{from{box-shadow:none}to{box-shadow:0 0 0 3px var(--warn)}}
+
+/* The control centre. The small map keeps its canvas switches. */
+#overlay .box.wide:has(#bigMap){padding-block:16px}
+.mapHead,.mapFoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#overlay .mapHead h1{font-size:clamp(16px,2.4vw,26px);letter-spacing:2px;margin:0;line-height:1.25}
+.mapHead{margin:0 46px 12px 0}
+.mapHead button,.mapFoot span{margin-left:auto}
+#bigMap{display:block;width:100%;height:auto;aspect-ratio:1.82;min-height:340px;max-height:min(56vh, max(400px, 90vh - 425px));outline:1px solid var(--line)}
+.mapLayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:4px;padding:8px 0}
+.mapLayers button.alt{font:700 12px monospace;padding:5px 1px;border-color:var(--line);color:var(--dim);margin:0}
+.mapLayers button[aria-pressed="true"]{color:var(--strong);background:#10354c}
+[data-theme="light"] .mapLayers button[aria-pressed="true"]{background:#cce1eb}
+.mapLayers button:hover,.mapLayers button:focus-visible{border-color:var(--accent)}
+.mapHint{font-size:12px;border-top:1px solid var(--line);padding:7px 0}
+.mapRows{overflow:auto}
+.mapRows table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#overlay .mapRows td{text-align:right;padding:3px 4px;border-bottom:1px solid var(--line2);white-space:nowrap}
+#overlay .mapRows td:first-child,#overlay .mapRows td[colspan]{text-align:left}
+.mapRows td button{min-width:64px}
+.mapFoot{margin-top:9px}
+.mapFoot button.big{margin:0}
+@media(max-width:960px){.mapLayers{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:650px){#overlay .box.wide:has(#bigMap){width:98%;padding:12px 8px}#bigMap{min-height:400px}.mapLayers button.alt{font-size:10px}#overlay .mapRows td{font-size:11px;padding:4px 2px}.mapRows td button{min-width:0}.mapHead{gap:5px}#overlay .box:has(#bigMap) .ovx{margin:-5px 0 0;top:-6px}}
 /* Minigames use both game palettes. The native dialog isolates keyboard and mouse input. */
 .mgLaunch{margin:4px 0;padding:4px 7px;white-space:normal}
 #mgDialog{width:min(680px,96vw);max-width:none;max-height:94vh;overflow:auto;padding:16px 18px;color:var(--fg);font:13px/1.42 "Courier New",monospace;border-radius:9px;background:var(--box);border:1px solid var(--line);box-shadow:var(--glow)}
@@ -348,7 +396,7 @@ button.tile i.tl{position:absolute;top:8px;right:8px;width:10px;height:10px;bord
     <div class="panel grow"><h2>EVENT LOG</h2><div id="log"></div></div>
   </section>
 </main>
-<div id="area"><div class="abox"><div class="ahead"><button class="alt ovx" data-act="areax" title="Back to the game (Esc)">✕</button><div id="ltabs"></div><div id="areaReg"></div></div><div class="abody"><div class="apane" id="areaOv"></div><div class="apane"><div id="infra"></div><div id="staff"></div><div id="ppane"><div id="ppsub"></div><div id="ppPrices"><h2>💲 PRICES · NEW CONTRACTS</h2><div id="prices"></div><h2>⚔️ COMPETITORS</h2><div id="ppRiv"></div></div><div id="ppPart"></div></div></div></div></div></div>
+<div id="area"><div class="abox"><div class="ahead"><button class="alt ovx" data-act="areax" title="Back to the game (Esc)">✕</button><div id="ltabs"></div><div id="areaReg"></div></div><div class="abody" id="abody"><div class="apane" id="areaOv"></div><div class="apane"><div id="infra"></div><div id="staff"></div><div id="ppane"><div id="ppsub"></div><div id="ppPrices"><div><h2>💲 PRICES · NEW CONTRACTS</h2><div id="prices"></div></div><div><h2>⚔️ COMPETITORS</h2><div id="ppRiv"></div></div></div><div id="ppPart"></div></div></div></div></div></div>
 <aside id="tutBox" aria-label="Tutorial" aria-live="polite"></aside>
 <div id="overlay"><div class="box" id="ovbox"></div></div>
 <dialog id="mgDialog" aria-labelledby="mgTitle"></dialog>
@@ -841,7 +889,7 @@ const LOG_PIN = /^(💀|🏰|🧨|📰 LEAKED|🏛️ The regulator|🔥 SITE|�
 function log(msg, cls) { const L = S.log; L.unshift({ d: S.day, msg, cls: cls || '' }); if (S.run && LOG_PIN.test(msg)) L[0].pin = 1; const o = L[LOG_KEEP.all]; if (o && o.cls !== 'r' && o.cls !== 'y') L.splice(LOG_KEEP.all, 1); if (L.length > LOG_KEEP.warn) L.pop(); }
 
 /* ---- game setup, chosen before the start: scenario plus a few rules */
-const VERSION = '9.6.0';
+const VERSION = '9.8.0';
 /* the version the players see (CHANGELOG.md); VERSION is the internal build (CHANGELOG-internal.md). It changes only on the owner's word */
 const PUB = '1.0.9';
 const OPT_DEF = { first: 0, mini: 1, offb: 1, swgen: 1, scen: 'standard', cash: CFG.START_CASH, atk: 1, grow: 1, rival: 1, disaster: 1, deal: 0, keys: 4, rpick: 1, rushes: 1, supply: 0, reg: 1, fates: 1, m365: 1, tax: 1, energy: 1, newcomers: 1, giant: 1, cout: 0, priv: 0, mega: 0, pshort: 0, enreg: 1, pqc: 0, econ: 0, mkt: 0, own: 0, board: 0, pers: 0, crisis: 0, adapt: 0, rank: 0, story: 0, tips: 0, review: 0, survey: 1, cprice: 1, dgrow: 1, stock: 1, tkcap: 1, mlead: 1, dense: 1, ppress: 0, hq: 0, dayMs: CFG.DAY_MS, target: 0 , cosup: 1, team: 1, aiops: 1, mbid: 1, nem: 1, rescue: 1, hard: 1, pbpay: 1, perk: 0, labour: 1, cable: 1, saas: 1, endp: 1 };
@@ -4314,7 +4362,7 @@ function ppLeadLine() {
 /* the pane of the window: its two tabs */
 function ppPane() {
   const t = UIP.tab, on = t === 'pp' || t === 'all', sub = t === 'all' ? 'all' : ppSub(), b = (k, lab) => '<button class="' + (sub === k ? '' : 'alt') + '" data-act="ppsub" data-k="' + k + '">' + lab + '</button>';
-  $('ppane').style.display = on ? '' : 'none';
+  $('ppane').style.display = on ? '' : 'none'; $('abody').className = 'abody' + (t === 'pp' ? ' solo' : '');
   $('ppsub').innerHTML = t === 'pp' ? '<div style="margin-bottom:6px">' + b('partners', '🤝 PARTNERS') + ' ' + b('prices', '💲 PRICES & COMPETITORS') + ' <span class="dim">·</span> ' + rivBtns().replace('<br>', '') + '</div>' : '';
   $('ppPrices').style.display = sub !== 'partners' ? '' : 'none';
   $('ppPart').style.display = sub !== 'prices' ? '' : 'none';
@@ -6705,23 +6753,24 @@ const rivLive = () => rivAll().reduce((t, g) => t.concat(g.L.filter(x => !x.X.V.
 function rivCheapest() { let b = null; for (const x of rivLive()) if (x.X.kind !== 'premium' && x.X.kind !== 'm365' && (!b || x.X.V.price < b.X.V.price)) b = x; return b; }
 function rivRow(x) {
   const X = x.X, V = X.V, T = KIND_TXT[X.kind] || KIND_TXT.cheap, mine = X.kind === 'm365' ? (priceOf(X.reg).m365 || 1) : avgPriceOf(X.reg);
-  if (V.gone) return '<tr class="dim"><td>' + X.icon + ' ' + X.name + '</td><td colspan="5">' + (V.bust ? 'went bankrupt' : V.eaten ? 'swallowed by ' + V.eaten : 'bought out by you') + '</td></tr>';
   const cheaper = X.kind !== 'premium' && V.price < mine - 1e-9;
-  return '<tr><td>' + X.icon + ' <b class="w">' + X.name + '</b>' + (x.newc && !V.base ? ' <span class="dim">new</span>' : '') + persTag(X) + '</td><td title="' + T[1] + '">' + T[0] + '</td><td style="text-align:right">' + NF.format(V.n) + (X.kind === 'm365' ? ' tenants' : '') + '</td>' +
-    '<td style="text-align:right" title="Its price, against your average here (' + Math.round(mine * 100) + '%)"><b class="' + (cheaper ? 'y' : 'g') + '">' + Math.round(V.price * 100) + '%</b>' + (V.war >= S.day ? ' <b class="r">war</b>' : '') + '</td>' +
-    '<td style="text-align:right;white-space:nowrap">' + (X.kind === 'giant' ? '<span class="dim">too big to buy</span>' : '<button class="alt" style="padding:0 6px" data-act="buyout" data-v="' + x.id + '"' + (S.cash < buyPrice(x.id) ? ' disabled' : '') + ' title="Take over its clients and end the poaching. Every buy-out in a region makes the next one dearer">BUY OUT ' + money(buyPrice(x.id)) + '</button>') + winBtn(x.id) + '</td></tr>';
+  return '<div class="rvR"><div class="rvT"><span>' + X.icon + ' <b class="w">' + X.name + '</b>' + (x.newc && !V.base ? ' <span class="dim">new</span>' : '') + '</span><span class="dim" title="' + T[1] + '">' + T[0] + '</span><span>' + NF.format(V.n) + (X.kind === 'm365' ? ' tenant' : ' client') + (V.n === 1 ? '' : 's') + '</span>' +
+    '<span title="Its price, against your average here (' + Math.round(mine * 100) + '%)"><b class="' + (cheaper ? 'y' : 'g') + '">' + Math.round(V.price * 100) + '%</b></span></div><div class="rvB"><span>' + persTag(X).replace('>· ', '>') + '</span><span>' +
+    (X.kind === 'giant' ? '<span class="dim">too big to buy</span>' : '<button class="alt" style="padding:0 6px" data-act="buyout" data-v="' + x.id + '"' + (S.cash < buyPrice(x.id) ? ' disabled' : '') + ' title="Take over its clients and end the poaching. Every buy-out in a region makes the next one dearer">BUY OUT ' + money(buyPrice(x.id)) + '</button>') + winBtn(x.id) + '</span></div></div>';
 }
+/* the competitors that are gone, folded */
+const rivGone = L => !L.length ? '' : '<details><summary>' + L.length + ' gone</summary>' + L.map(x => x.X.icon + ' ' + x.X.name + ' (' + (x.X.V.bust ? 'bankrupt' : x.X.V.eaten ? 'swallowed by ' + x.X.V.eaten : 'bought out by you') + ')').join(' · ') + '</details>';
 function showRiv() { withRC(showRiv0); }
 function showRiv0() {
   RIV_WIN = 'riv'; const G = rivAll(), Gt = giant(), hq = hqReg();
-  const sec = g => { const live = g.L.filter(x => !x.X.V.gone), gone = g.L.filter(x => x.X.V.gone), R = REGIONS[g.reg], n = siteCl(g.k).length, them = g.L.filter(x => !x.X.V.gone && x.X.kind !== 'm365').reduce((t, x) => t + x.X.V.n, 0), cut = undercutTo(g.reg);
-    return '<h2 style="margin:10px 0 4px">' + R.icon + ' ' + R.name.toUpperCase() + (g.reg === hq ? ' (HQ)' : '') + '</h2><div class="dim" style="margin-bottom:4px">You: ' + NF.format(n) + ' client' + (n === 1 ? '' : 's') + ' on this site, prices on average <b class="w">' + Math.round(avgPriceOf(g.reg) * 100) + '%</b> of list · share of the clients here <b class="w">' + Math.round(n / Math.max(1, n + them) * 100) + '%</b>' + (g.reg === hq ? ' · the competitors at your headquarters court clients on every site' : '') +
-      (cut != null && undercutNeed(g.reg) ? ' <button style="padding:0 5px" data-act="undercut" data-t="' + g.reg + '" title="Lowers Bronze, Silver and Gold here to one step below the cheapest competitor; a tier already below stays">UNDERCUT → ' + Math.round(cut * 100) + '%</button>' : '') + '</div>' +
-      (live.length ? '<table style="width:100%">' + live.map(rivRow).join('') + '</table>' : '<p class="dim">No competitor here right now' + (Gt ? ' but the global giant' : '') + '.</p>') + (gone.length ? '<div class="dim" style="margin-top:2px">Gone: ' + gone.map(x => x.X.icon + ' ' + x.X.name + ' (' + (x.X.V.bust ? 'bankrupt' : x.X.V.eaten ? 'swallowed by ' + x.X.V.eaten : 'bought out by you') + ')').join(' · ') + '</div>' : ''); };
-  const live = rivLive(), ch = rivCheapest();
-  overlay('<h1 style="font-size:26px;letter-spacing:3px">🎯 COMPETITORS</h1><p>' + live.length + ' competitor' + (live.length === 1 ? '' : 's') + ' in ' + siteIds().length + ' region' + (siteIds().length === 1 ? '' : 's') + (ch ? ' · cheapest ' + ch.X.icon + ' ' + ch.X.name + ' (' + REGIONS[ch.X.reg].name + ') at <b class="y">' + Math.round(ch.X.V.price * 100) + '%</b>' : '') + '. <span class="dim">Each region where you have a site has its own; they only court the clients on that site. Prices green: at or above yours; yellow: cheaper than you.</span></p>' +
-    nemHtml() + G.map(sec).join('') + (Gt ? '<h2 style="margin:10px 0 4px">🌐 GLOBAL</h2><table style="width:100%">' + rivRow({ id: 'giant', X: rivalById('giant') }) + '</table>' : '') +
-    '<button class="big alt" data-act="riskwin">⚠️ CLIENTS AT RISK</button> <button class="big alt" data-act="back">BACK TO THE GAME</button>');
+  const sec = g => { const live = g.L.filter(x => !x.X.V.gone), gone = g.L.filter(x => x.X.V.gone), R = REGIONS[g.reg], n = siteCl(g.k).length, them = live.filter(x => x.X.kind !== 'm365').reduce((t, x) => t + x.X.V.n, 0), cut = undercutTo(g.reg);
+    return '<div class="rvC"><h2>' + R.icon + ' ' + R.name.toUpperCase() + (g.reg === hq ? ' (HQ)' : '') + '<span title="Your share of the clients here">you <b class="w">' + Math.round(n / Math.max(1, n + them) * 100) + '%</b></span></h2><p class="dim">' + NF.format(n) + ' client' + (n === 1 ? '' : 's') + ' · your prices <b class="w">' + Math.round(avgPriceOf(g.reg) * 100) + '%</b> of list' +
+      (cut != null && undercutNeed(g.reg) ? ' <button style="padding:0 5px" data-act="undercut" data-t="' + g.reg + '" title="Lowers Bronze, Silver and Gold here to one step below the cheapest competitor; a tier already below stays">UNDERCUT → ' + Math.round(cut * 100) + '%</button>' : '') + (g.reg === hq && live.length ? '<br>These court clients on every site.' : '') + '</p>' +
+      (live.length ? live.map(rivRow).join('') : '<p class="dim" style="margin-top:4px">No competitor here right now' + (Gt ? ' but the global giant' : '') + '.</p>') + rivGone(gone) + '</div>'; };
+  const live = rivLive(), ch = rivCheapest(), nem = nemHtml();
+  overlay('<!--wide--><h1 style="font-size:26px;letter-spacing:3px">🎯 COMPETITORS</h1><p>' + live.length + ' competitor' + (live.length === 1 ? '' : 's') + ' in ' + siteIds().length + ' region' + (siteIds().length === 1 ? '' : 's') + (ch ? ' · cheapest ' + ch.X.icon + ' ' + ch.X.name + ' (' + REGIONS[ch.X.reg].name + ') at <b class="' + (ch.X.V.price < avgPriceOf(ch.X.reg) - 1e-9 ? 'y' : 'g') + '">' + Math.round(ch.X.V.price * 100) + '%</b>' : '') + '. <span class="dim">They court the clients on the site of their region. Their price in green: at or above yours; in yellow: cheaper than you.</span></p>' +
+    '<div class="rvG">' + (nem ? '<div class="rvC' + (Gt ? '' : ' all') + '">' + nem + '</div>' : '') + (Gt ? '<div class="rvC' + (nem ? '' : ' all') + '"><h2>🌐 GLOBAL</h2>' + rivRow({ id: 'giant', X: rivalById('giant') }) + '</div>' : '') + G.map(sec).join('') + '</div>' +
+    '<button class="big alt" data-act="riskwin">⚠️ CLIENTS AT RISK</button> <button class="big alt" data-act="back">' + (AREA ? 'BACK' : 'BACK TO THE GAME') + '</button>');
 }
 
 /* ---------- ⚠️ clients at risk */
@@ -6794,6 +6843,12 @@ function withRC(f) { const own = !RC; if (own) RC = new Map(); try { return f();
 function rivSumLine() {
   const live = rivLive(), ch = rivCheapest(), regs = new Set(live.map(x => x.X.reg)).size;
   return '<br>⚔️ ' + live.length + ' competitor' + (live.length === 1 ? '' : 's') + ' in ' + regs + ' region' + (regs === 1 ? '' : 's') + (ch ? ', cheapest ' + ch.X.icon + ' ' + ch.X.name + (siteIds().length > 1 ? ' (' + REGIONS[ch.X.reg].name + ')' : '') + ' at <b class="' + (ch.X.V.price < avgPriceOf(ch.X.reg) ? 'y' : 'g') + '">' + Math.round(ch.X.V.price * 100) + '%</b>' : '') + '.';
+}
+/* every region in view: a line per competitor beside the prices */
+function rivAllTable() {
+  const L = rivLive(); if (!L.length) return '';
+  return '<table style="margin:6px 0"><tr class="dim"><td>competitor</td><td>region</td><td style="text-align:right">size</td><td style="text-align:right">price</td><td style="text-align:right">yours</td></tr>' + L.map(x => { const X = x.X, gl = X.kind === 'giant', mine = X.kind === 'm365' ? (priceOf(X.reg).m365 || 1) : avgPriceOf(X.reg);
+    return '<tr><td>' + X.icon + ' <b class="w">' + X.name + '</b></td><td>' + (gl ? '🌐 all' : REGIONS[X.reg].icon + ' ' + REGIONS[X.reg].ab) + '</td><td style="text-align:right">' + NF.format(X.V.n) + '</td><td style="text-align:right"><b class="' + (X.kind !== 'premium' && X.V.price < mine - 1e-9 ? 'y' : 'g') + '">' + Math.round(X.V.price * 100) + '%</b></td><td style="text-align:right">' + Math.round(mine * 100) + '%</td></tr>'; }).join('') + '</table>';
 }
 const rivBtns = () => '<br>' + (OPT.rival ? '<button style="padding:0 5px" data-act="rivwin" title="Every competitor in every region: prices, clients, BUY OUT, WIN-BACK and UNDERCUT">🎯 COMPETITORS</button>' : '') + riskBtn();
 /* the two lines in a region's window on the world map */
@@ -11517,16 +11572,42 @@ function tileNum(k) {
   if (k === 'comp') { const L = Object.keys(CFG.CERT.list); return L.filter(certOk).length + '/' + L.length + ' certificates'; }
   if (k === 'm365') return kNum(m365Regs().reduce((t, r) => t + m365Users(r), 0)) + ' users';
   if (k === 'energy') { const e = energyAll(); return money(e.cost + e.levy) + '/day · ' + e.co2.toFixed(1) + ' t CO₂'; }
-  if (k === 'def') return Object.keys(S.def || {}).filter(defHas).length + ' measures';
+  if (k === 'def') return Object.keys(DEF_TXT).filter(defHas).length + ' measures';
   if (k === 'pp') return ppTileNum();
   if (k === 'ai') return aiTileNum();
   return '';
 }
-/* YOUR COMPANY: one tile per area, a light and a key number; a click opens the area window */
+/* 9.7.0: what a tile shows: [the big number, the small line under it, the bar 0 to 1 or null]; tileNum is the full text for its tip */
+const moneyS = n => Math.abs(n) >= 1e6 ? (n < 0 ? '−' : '') + '$' + (Math.abs(n) / 1e6).toFixed(Math.abs(n) >= 1e7 ? 1 : 2) + 'M' : Math.abs(n) >= 1e5 ? (n < 0 ? '−' : '') + '$' + Math.round(Math.abs(n) / 1e3) + 'k' : money(n);
+function tileMain(k) {
+  if (k === 'hw') { let f = 0; const n = siteIds().length; for (const r of siteIds()) for (const x of ['proxy', 'perf', 'hard', 'tape', 'dc2']) { const cp = siteCap(r, x); if (cp) f = Math.max(f, ((US[r] || {})[x] || 0) / cp); } return [pctTxt(f), n > 1 ? 'fullest of ' + n + ' sites' : 'fullest hardware', f]; }
+  if (k === 'staff') { const n = S.staff.eng + tempN(), f = S.engLoadAvg || 0, B = teamOn() ? teamBrief() : null; return [pctTxt(f), 'load of ' + NF.format(n) + ' engineer' + (n === 1 ? '' : 's') + (B && (B.tired || B.risk) ? ' · ' + teamBriefTxt(B) : ''), f]; }
+  if (k === 'cloud') { const n = S.clients.filter(c => c.has.cloud).length; return [NF.format(n), 'client' + (n === 1 ? '' : 's') + ' in the cloud', null]; }
+  if (k === 'comp') { const L = Object.keys(CFG.CERT.list); return [L.filter(certOk).length + '/' + L.length, 'certificates', null]; }
+  if (k === 'm365') return [kNum(m365Regs().reduce((t, r) => t + m365Users(r), 0)), 'users', null];
+  if (k === 'energy') { const e = energyAll(); return [moneyS(e.cost + e.levy), 'a day · ' + e.co2.toFixed(1) + ' t CO₂', null]; }
+  if (k === 'def') { const n = Object.keys(DEF_TXT).filter(defHas).length; return [String(n), 'defence measure' + (n === 1 ? '' : 's'), null]; }
+  if (k === 'pp') { const n = partners().length; return [pctTxt(avgPriceOf(hqReg())), 'of list price' + (S.day >= CFG.PARTNER.from ? ' · ' + n + ' partner' + (n === 1 ? '' : 's') : ''), null]; }
+  if (k === 'ai') { if (!aiOpen()) return ['–', 'from day ' + AIOPS.from, null]; const n = aiAtWork(), t = aiTrReady().length; return [String(n), 'agent' + (n === 1 ? '' : 's') + ' · ' + moneyS(aiCost()) + '/day' + (t ? ' · 🧠 training ready' : ''), null]; }
+  return ['', '', null];
+}
+/* why a tile is yellow or red when no single region is the reason */
+function tileWhy(k) {
+  if (k === 'staff') { const rp = rushPlan(), n = onbList().filter(c => S.day > c.onb.due).length; return (S.engTired || 0) > CFG.ENG.quitAt ? 'the engineers are exhausted' : rp && rp.short ? 'too few engineers for the rush' : n ? n + ' onboarding' + (n === 1 ? '' : 's') + ' late' : ''; }
+  if (k === 'comp') { const L = Object.keys(CFG.CERT.list), nm = x => CFG.CERT.list[x].name, lost = L.find(x => certSt(x).st === 'lost'), soon = L.find(x => certOk(x) && certSt(x).next - S.day <= CFG.CERT.warn && !certPass(x));
+    if (lost) return nm(lost) + ' suspended'; if (soon) return nm(soon) + ' would fail its audit'; const n = boardOn() && boardS().t ? boardCheck(boardS().t).filter(x => !x[0]).length : 0; return n ? n + ' board targets not met' : ''; }
+  if (k === 'energy') return 'clients want green power';
+  if (k === 'def') return 'admins without MFA';
+  if (k === 'pp') return 'a partner is unhappy';
+  if (k === 'ai') return aiHijacked().length ? 'hijacked until day ' + aiS().off : ATR_KEYS.some(x => aiOwn(x) && atrBusy(x)) ? 'an agent is in training' : aiOffL().length ? 'an agent is switched off' : 'the team depends on the AI';
+  return '';
+}
+/* YOUR COMPANY: one tile per area: a big number, a light, a bar for a load and, when it is not green, the reason; a click opens the area window */
 function companyTiles(T) {
-  return T.map(x => { const R = x[2] ? tileRegs(x[0]) : [], multi = siteIds().length > 1;
-    return '<button class="alt tile" data-act="area" data-k="' + x[0] + '" title="' + (x[2] > 1 ? 'Trouble here. ' : x[2] ? 'Worth a look. ' : 'All fine. ') + (R.length ? tileRegTxt(R) + '. Click: opens ' + siteReg(R[0][0]).name + (R.length > 1 ? ' first' : '') : 'Click: every setting of every region, and the details') + '">' +
-    '<i class="tl" style="background:var(--' + (x[2] > 1 ? 'bad' : x[2] ? 'warn' : 'good') + ')"></i><b>' + x[1] + '</b><span>' + tileNum(x[0]) + (R.length && multi ? '<br><span class="' + (R[0][1] > 1 ? 'r' : 'y') + '">⚠ ' + R.map(y => siteReg(y[0]).icon + ' ' + (siteReg(y[0]).ab || '')).join(' ') + '</span>' : '') + '</span></button>'; }).join('');
+  return T.map(x => { const R = x[2] ? tileRegs(x[0]) : [], multi = siteIds().length > 1, M = tileMain(x[0]), col = x[2] > 1 ? 'bad' : x[2] ? 'warn' : 'good';
+    const why = !x[2] ? '' : R.length ? (multi ? R.map(y => siteReg(y[0]).icon + ' ' + (siteReg(y[0]).ab || '')).join(' ') + (R.length > 1 ? '' : ' ') : '') + (R.length > 1 && multi ? '' : R[0][2]) : tileWhy(x[0]);
+    return '<button class="alt tile" data-act="area" data-k="' + x[0] + '" title="' + ovEsc(tileNum(x[0]).replace(/<br>/g, ' · ').replace(/<[^>]*>/g, '')) + '. ' + (x[2] > 1 ? 'Trouble here. ' : x[2] ? 'Worth a look. ' : 'All fine. ') + ovEsc(R.length ? tileRegTxt(R) + '. Click: opens ' + siteReg(R[0][0]).name + (R.length > 1 ? ' first' : '') : (why ? why[0].toUpperCase() + why.slice(1) + '. ' : '') + 'Click: every setting of every region, and the details') + '">' +
+    '<b>' + x[1] + '</b><i class="tl" style="background:var(--' + col + ')"></i><strong>' + M[0] + '</strong><span' + (why ? ' class="' + (x[2] > 1 ? 'r' : 'y') + '">⚠ ' + why : '>' + M[1]) + '</span>' + (M[2] == null ? '' : '<em><u style="width:' + Math.round(clamp(M[2], 0, 1) * 100) + '%;background:var(--' + col + ')"></u></em>') + '</button>'; }).join('');
 }
 /* the area window: it pauses the clock until ✕ or Esc */
 let AREA = false, AREA_SP = 0, AREA_ALL = false;   // AREA_ALL: the tests read its cards while it is closed
@@ -11741,7 +11822,7 @@ function render0() {
   $('leads').innerHTML = h || '<div class="dim">No leads right now. Reputation and sales reps bring more.</div>';
   if (S.clients.length) $('leads').innerHTML += leadRuleHtml();
   $('leads').innerHTML += econHtml() + '<div class="dim" style="margin-top:4px">' + (OPT.mkt ? (() => { const M = mktW(); return 'Markets (one per region): ' + HQ.map(r => REGIONS[r].icon + ' ' + (M.n[r] || 0) + '/' + Math.round(marketOf(r))).join(' · ') + (afrLv() ? ' · ' + (afrLv() === 1 ? '🇪🇬' : '🌍 Africa') + ' ' + afrCli().length + '/' + afrMkt() : '') + ' clients of those within easy reach (reputation, sales reps and campaigns there widen it)'; })() : 'Market: ' + S.clients.length + ' clients of about ' + Math.round(marketSize()) + ' within easy reach (reputation, sales reps and campaigns widen it)') + (OPT.mkt ? ': leads come at ' + Math.round(mktSat() * 100) + '% of the usual pace' : mktSat() < 1 ? ': leads come at ' + Math.round(mktSat() * 100) + '% of the usual pace' + (mktSat() <= mktFloor() ? ' (the floor' + (kpHas('sales') ? ', raised by your head of sales' : '') + ')' : '') : '') + '. <button class="' + (campAll() > 0 ? '' : 'alt') + '" style="padding:0 5px" data-act="campwin" title="Brand campaigns per region: more leads for a while">📣 CAMPAIGN' + (campAll() > 0 ? ' ' + Math.round(campAll() * 100) + '%' : '') + '</button>' + '</div>' + ppLeadLine();
-  if (inA) { $('ppRiv').innerHTML = (OPT.rival ? (() => { if (S.siteAll && siteIds().length > 1) return rivSumLine(); const reg = S.site === 'home' ? hqReg() : regOfSite(S.site); return (reg === hqReg() ? rivalLine(1) + rivalLine(2) : rivalsOf(reg).map(x => rivalLine(x.id)).join('')) + newRivalLines(reg); })() : '<span class="dim">Competitors are off (setup option).</span>') + rivBtns();
+  if (inA) { $('ppRiv').innerHTML = (OPT.rival ? (() => { if (S.siteAll && siteIds().length > 1) return rivSumLine() + rivAllTable(); const reg = S.site === 'home' ? hqReg() : regOfSite(S.site); return (reg === hqReg() ? rivalLine(1) + rivalLine(2) : rivalsOf(reg).map(x => rivalLine(x.id)).join('')) + newRivalLines(reg); })().replace(/^<br>/, '') : '<span class="dim">Competitors are off (setup option).</span>') + rivBtns();
   ppPane(); }
   // incidents
   h = '';
@@ -12626,10 +12707,10 @@ function helpParts() {
     td(['<b class="w">🎓</b>', 'awareness training', 'half the attack risk, +' + pc(CFG.TRAIN.fee) + ' fee', '', '']) + td(['<b class="w">🔐</b>', 'managed hardening', pc(1 - SECX.hdn.atk) + ' fewer attacks, +' + pc(SECX.hdn.fee) + ' fee', '', '']) + '</table><table style="margin-top:6px"><tr><th>ADD-ON</th><th>WHAT</th><th>FROM DAY</th></tr>' + ADDONS.map(x => td(['<b class="w">' + x[1] + '</b>', x[2] + ': ' + (({ dr: 'when ransomware hits, the client runs from your second data centre; needs D and DR compute', k8s: 'its clusters and applications, billed per worker node', entra: 'users, groups and access rules, without CloudOffice', ir: 'a war room when ransomware hits; for clients that ask, and every key account' })[x[0]] || (SAAS[x[0]] ? SAAS[x[0]].what + ', in the cloud, billed per ' + SAAS[x[0]].unit + ' ' + SAAS[x[0]].seat + '; unlocked once on the CLOUD tab' : '')), ({ dr: CFG.DR.from, k8s: CFG.K8S.from, entra: CFG.ENTRA.from })[x[0]] || (SAAS[x[0]] && SAAS[x[0]].from) || 'when asked'])).join('') + '</table>'],
     ['basics', '<p><b class="w">🔒 Immutability.</b> Restore points on the hardened repository, in the cloud and on a hardened replica (D🔒) are locked for 7, 14 or 30 days. Each client wants a period (Bronze 7, Silver 14, Gold 30; healthcare, finance and legal one step more); the 🔒 button sets yours: green = as wished, blue with ↑ = longer (more space), orange with ↓ = shorter. Longer needs more space. Shorter makes the client a little unhappier every day, and about ' + pc(CFG.LOCK.dwell.share) + ' of attackers stay hidden ' + CFG.LOCK.dwell.min + ' to ' + CFG.LOCK.dwell.max + ' days before they strike: if that is longer than the lock, the locked copies hold only infected restore points. Tape is offline and always clean; rack and D are useless after such an attack. D🔒 counts as immutable copy for the tiers and the laws, with a 30-day lock also for GoBD: a region can leave the cloud.</p>'],
     ['basics', '<p><b class="w">The five lights</b> are 3-2-1-1-0: 3 copies, 2 kinds of storage, 1 offsite, 1 immutable or offline, 0 errors (verified). All five turn gold. The audit every 30 days pays when most clients have them.</p>'],
-    ['basics', '<p><b class="w">🖼️ The picture.</b> At the top left: your team with busy/total, the analysts with cover and ⚔️ attacks of the last 30 days, and below it the 🗺️ world map. Every region is a marker: its colour says how the site is doing (green fine, yellow tight, red full or clients waiting), the ring how full its hardware is, the number its clients; ★ is the headquarters, a dashed circle a region without a site. Layers you switch at the bottom: ☠️ ransomware running, ⚡ energy crises, cloud outages and press crises, 📨 leads on their way (a dot runs from where the client comes from to the site its data would go to), ✉️ CloudOffice users and 📣 campaigns. Hover a marker for its numbers; a click opens the region: AT A GLANCE (clients, money, capacity, incidents, crises, leads, CloudOffice, campaign, manager) and its column of every overview (hardware, staff, cloud, compliance, CloudOffice, energy, defence, prices), with the same buttons. ⛶ opens the control centre: the map big, with every region in a table beside it. ▤ SITES switches to the slim table of every site with a fill bar per hardware (🗺️ MAP switches back); click a site there for its racks.</p>'],
+    ['basics', '<p><b class="w">🖼️ The picture.</b> At the top left: your team with busy/total, the analysts with cover and ⚔️ attacks of the last 30 days, and below it the 🗺️ world map. Every region is a marker: its colour says how the site is doing (green fine, yellow tight, red full or clients waiting), the ring how full its hardware is, the number its clients; ★ is the headquarters, a dashed circle a region without a site. Layers you switch at the bottom: ☠️ ransomware running, ⚡ energy crises, cloud outages and press crises, 📨 leads on their way (a dot runs from where the client comes from to the site its data would go to), ✉️ CloudOffice users and 📣 campaigns. Hover a marker for its numbers; a click opens the region: AT A GLANCE (clients, money, capacity, incidents, crises, leads, CloudOffice, campaign, manager) and its column of every overview (hardware, staff, cloud, compliance, CloudOffice, energy, defence, prices), with the same buttons. ⛶ opens the control centre. Green edges trace the coast. Switch layers below the large map and select a region on the map or in the table for details. ▤ SITES switches to the slim table of every site with a fill bar per hardware (🗺️ MAP switches back); click a site there for its racks.</p>'],
     ['basics', '<p><b class="w">🧭 What now?</b> The 🧭 button at the top lists the five most urgent things today, each with a button that takes you there.</p>'],
     ['basics', '<p><b class="w">⏯ What stops the clock.</b> The ⏯ button at the top opens a switch for every kind of event, with ALL, URGENT and OFF as presets. When the clock stops for something you do not want to be stopped for, DON\'T STOP FOR THIS in the pause bar switches that kind off and goes on. Ransomware your rules restore by themselves is summed up in one log line a day.</p>'],
-    ['basics', '<p><b class="w">🏢 Your company.</b> Under the world map on the left, a tile per area (🖥️ HARDWARE, 👥 STAFF, ☁️ CLOUD, 🛡️ COMPLIANCE, ✉️ CLOUDOFFICE, ⚡ ENERGY) shows a light (green fine, yellow worth a look, red trouble) and one key number. A click opens the area window, always the same size, and stops the clock until ✕ or Esc. On top: the areas, to switch without closing, and the regions (ALL or one). On the left: every setting in one table, a column per region, and ALL REGIONS to set a row everywhere at once; a costly ALL REGIONS asks first. On the right: the details of the region in view, with every card and its buttons. The buttons in the table do what the buttons on each region\'s card do. The CLOUDOFFICE window starts with the totals of all platforms (tenants, users, revenue and cost).</p>'],
+    ['basics', '<p><b class="w">🏢 Your company.</b> Under the world map on the left, a tile per area (🖥️ HARDWARE, 👥 STAFF, ☁️ CLOUD, 🛡️ COMPLIANCE, ✉️ CLOUDOFFICE, ⚡ ENERGY) shows a light (green fine, yellow worth a look, red trouble), one big number and, when it is not green, the reason. Its tip tells the rest. A click opens the area window, always the same size, and stops the clock until ✕ or Esc. On top: the areas, to switch without closing, and the regions (ALL or one). On the left: every setting in one table, a column per region, and ALL REGIONS to set a row everywhere at once; a costly ALL REGIONS asks first. On the right: the details of the region in view, with every card and its buttons. The buttons in the table do what the buttons on each region\'s card do. The CLOUDOFFICE window starts with the totals of all platforms (tenants, users, revenue and cost).</p>'],
     ['basics', '<p><b class="w">🔍 Many clients.</b> With more than ' + CLI_ROWS + ' clients the table shows ' + CLI_ROWS + ' rows: SHOW MORE, SHOW ALL, or find a client by name in the field above it. Filters, sorting and group buttons cover all of them.</p>'],
     ['basics', '<p><b class="w">Saving.</b> The game saves itself in this browser at the end of every day; CONTINUE on the start screen. 💾 exports it to a file, IMPORT SAVE loads it again. Before a new company or import replaces your autosave, EXPORT SAVE downloads the current game. CANCEL or Esc keeps it.</p>'],
     ['basics', '<p><b class="w">Also.</b> Hardware older than ' + CFG.LIFE + ' days may fail, each unit on its own and the older the likelier: renew it in time. The log warns a week ahead, and 🔧 RENEW ALL on the HARDWARE tab renews everything that is due at once. Restore drills (🧯) build trust and find corrupt backups. Contracts come up for renewal, tenders pay well but must be met within days, and ' + CFG.RIVAL.name + ' courts clients who pay more than its price and are not very happy.</p>'],
@@ -12823,7 +12904,10 @@ function drawChart() {
 let CHART_LEG = [];
 ch.addEventListener('click', e => { const b = ch.getBoundingClientRect ? ch.getBoundingClientRect() : { left: 0, top: 0 }, x = e.clientX - b.left, y = e.clientY - b.top, g = CHART_LEG.find(z => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
   if (!g) return; const s = S.chartSel || []; S.chartSel = g.k === '*all' ? [] : s.includes(g.k) ? s.filter(k => k !== g.k) : s.concat(g.k); drawChart(); });
-function sizeCanvas() { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }
+/* 9.7.0: as many pixels as the screen has, so the picture is sharp; everything is drawn in CSS pixels */
+const DPR = () => clamp(window.devicePixelRatio || 1, 1, 3);
+function fitCanvas(c) { const k = DPR(), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k); if (c.clientWidth && (c.width !== w || c.height !== h)) { c.width = w; c.height = h; } return k; }
+function sizeCanvas() { fitCanvas(cv); }
 window.addEventListener('resize', () => { sizeCanvas(); drawChart(); });
 /* the picture: a slim table of every site, or one site's hardware (click a site); hovering shows the numbers */
 let SCN = null, HIT = [];   // the site in detail (null = all sites), the hover and click areas of the last frame
@@ -12848,8 +12932,8 @@ function sceneBadges() {
   return B;
 }
 function drawScene(t) {
-  if (cv.clientWidth && (cv.width !== cv.clientWidth || cv.height !== cv.clientHeight)) sizeCanvas();
-  const W = cv.width, H = cv.height, s = t / 1000, floor = H - 34, P = PAL[LIGHT ? 'light' : 'dark'], hit = [], ids = siteIds();
+  const dpr = fitCanvas(cv); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = cv.clientWidth, H = cv.clientHeight, s = t / 1000, floor = H - 34, P = PAL[LIGHT ? 'light' : 'dark'], hit = [], ids = siteIds();
   const attack = S.incidents.some(i => i.type === 'ransom'), txt = (v, x, y, f, c) => { cx.font = f || '9px monospace'; cx.fillStyle = c || P.text; cx.fillText(v, x, y); };
   if (SCN && !ids.includes(SCN)) SCN = null; const one = ids.length < 2 && !mapOn() ? 'home' : SCN, map = !one && mapOn();
   cx.fillStyle = P.bg; cx.fillRect(0, 0, W, H);
@@ -12933,15 +13017,16 @@ const MAP_LAND = [
   [[109, 1], [117, 7], [119, 1], [116, -4], [110, -3]],
   [[44, -25], [47, -25], [50, -15], [49, -12], [44, -16]],
   [[172, -34], [178, -38], [174, -41], [168, -46], [172, -41]]];
-/* where a region sits: p the real place, n its marker (Switzerland and Europe lie too close for two markers) */
-const MAP_REG = { eu: { p: [10, 50], n: [26, 57] }, ch: { p: [8, 46.8], n: [-18, 42] }, am: { p: [-97, 39], n: [-100, 42] }, sa: { p: [-58, -15], n: [-58, -15] }, me: { p: [48, 25], n: [53, 22] }, ap: { p: [110, 12], n: [112, 18] } };
-const MAP_BOX = { lon: [-170, 180], lat: [-50, 78] };
-const MAP_AR = 1.8;   /* width to height of the map, kept in any box */
+/* where a region sits: p the real place, n its marker, left: on the big map its icons go to the left (Switzerland and Europe lie too close for two markers) */
+const MAP_REG = { eu: { p: [10, 50], n: [26, 57] }, ch: { p: [8, 46.8], n: [-18, 42], left: 1 }, am: { p: [-97, 39], n: [-100, 42] }, sa: { p: [-58, -15], n: [-58, -15] }, me: { p: [48, 25], n: [53, 22] }, ap: { p: [110, 12], n: [112, 18] } };
+const MAP_BOX = { lon: [-170, 180], lat: [-55, 78] };
+const MAP_AR = 1.73;   /* width to height of the map, kept in any box */
 const MAP_L = [['load', 'LOAD', 'How full the hardware of each site is: the ring around the marker', '◔'], ['atk', '☠️ ATTACKS', 'Ransomware running at a site: a red pulse and the number', '☠️'], ['thr', '🎯 THREATS', 'Ransomware attacks in the last 30 days, also at CloudOffice, against what would hit without your security: a green glow below 10%, amber below 30%, red above, the larger the more; 🎯 a campaign of attackers who learn against the site', '🎯'], ['crisis', '⚡ CRISES', 'What is going on: the chip war, a hardware shortage, the economy, energy crises, cloud outages, supply-chain attacks and story arcs in a list at the top left; a ring around a region in trouble', '⚡'],
   ['lead', '📨 LEADS', 'Open leads: a dot runs from where the client comes from to the site its data would go to', '📨'], ['office', '✉️ OFFICE', 'CloudOffice platforms and their users', '✉️'], ['camp', '📣 CAMPAIGNS', 'Marketing campaigns running in a region', '📣'], ['team', '👥 TEAM', 'The squad of each site: the bar is its people against its share, its colour the fatigue; 🧲 how many may be poached', '👥']];
 const mapLs = () => MAP_L.filter(L => L[0] !== 'team' || teamOn());
 const mapOn = () => (UIP.scn || 'map') === 'map';
 const mapL = k => !UIP.mapL || UIP.mapL[k] !== 0;
+function mapToggle(k) { UIP.mapL = Object.assign({}, UIP.mapL, { [k]: mapL(k) ? 0 : 1 }); uiSave(); }
 const mapShort = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n));
 /* the numbers of one region, for the marker, its tip and the window */
 function mapInfo(reg) {
@@ -12984,18 +13069,106 @@ function mapTip(I) {
   return g.icon + ' ' + g.name + (I.hq ? ' (HQ)' : '') + ': ' + n1c(I.n) + ', ' + tbTxt(I.tb, 'c') + ', site ' + I.fill + '% full' + (I.hh.txt ? ' (' + I.hh.txt + ')' : '') + (I.atk ? ', ' + I.atk + ' ransomware restore' + (I.atk === 1 ? '' : 's') + ' running' : '') + (I.thr ? ', ' + I.thr + ' attack' + (I.thr === 1 ? '' : 's') + ' in 30 days (' + thrPct(I.reg) + '% of what would hit without your security)' : '') + (I.cp ? ', a campaign against this site' : '') +
     (I.ec ? ', ' + I.ec.name.toLowerCase() + ' until day ' + I.ec.until : '') + (I.fi ? ', site disaster on day ' + I.fi.day + (I.fi.n ? ' (' + I.fi.n + ' rebuild' + (I.fi.n === 1 ? '' : 's') + ' running)' : '') : '') + (I.hq ? bigTip() : bunkerOn() ? ', 🏔️ site disasters half as often (bunker data centre)' : '') + (I.cb ? ', ' + cblLine(I.cb)[2] + ' cut until about day ' + I.cb.until + (I.cb.rent ? ' (detour rented)' : '') : '') + (I.reg === 'me' && afrLv() ? ', ' + n1c(afrCli().length) + ' in ' + (afrLv() === 2 ? 'Africa' : 'Egypt') : '') + (steveOn() && I.st === S.steve.site ? ', 🧑‍💻 Steve Heart until day ' + S.steve.until : '') + (I.co ? ', cloud outage' : '') + (I.cr ? ', the press asks questions' : '') + (I.p ? ', CloudOffice ' + NF.format(Math.round(I.users)) + ' users' : '') + (I.camp > 0 ? ', campaign ' + Math.round(I.camp * 100) + '%' : '') + (I.tm ? ', squad ' + I.tm.have + ' of ' + Math.round(I.tm.need) + ' (fatigue ' + Math.round(I.tm.tired * 100) + '%' + (I.tm.risk ? ', ' + I.tm.risk + ' may be poached' : '') + ')' : '') + '. Click: everything about the region';
 }
+/* 9.7.0: sea and land with round coasts and a glow, painted once per size and theme and then only copied into the frame */
+const MAP_G = {};
+function mapPath(g, p, X, Y) {
+  const n = p.length, q = p.map(a => [X(a[0]), Y(a[1])]), t = 0.17; g.beginPath(); g.moveTo(q[0][0], q[0][1]);
+  for (let i = 0; i < n; i++) { const a = q[(i + n - 1) % n], b = q[i], c = q[(i + 1) % n], d = q[(i + 2) % n]; g.bezierCurveTo(b[0] + (c[0] - a[0]) * t, b[1] + (c[1] - a[1]) * t, c[0] - (d[0] - b[0]) * t, c[1] - (d[1] - b[1]) * t, c[0], c[1]); }
+  g.closePath();
+}
+/* 9.8.0: distance to water inside the land mask. Two passes, only when the
+   control centre background changes. The fade is 16 CSS pixels at any density. */
+function mapCoast(mask, data, w, h, k, light) {
+  const d = new Float32Array(w * h), diag = Math.SQRT2;
+  for (let i = w + 1; i < d.length - w - 1; i++) {
+    if (mask[i * 4 + 3] >= 128) d[i] = Math.min(d[i - 1] + 1, d[i - w] + 1, d[i - w - 1] + diag, d[i - w + 1] + diag);
+  }
+  const glow = light ? [110, 207, 167] : [9, 213, 122], line = light ? [17, 125, 88] : [92, 242, 169];
+  for (let i = d.length - w - 2; i > w; i--) {
+    if (!d[i]) continue;
+    d[i] = Math.min(d[i], d[i + 1] + 1, d[i + w] + 1, d[i + w + 1] + diag, d[i + w - 1] + diag);
+    const px = d[i] / k; if (px >= 16) continue;
+    const edge = clamp((1.3 - px) * k + 1, 0, 1), a = 0.72 * (1 - px / 16) ** 2;
+    for (let c = 0; c < 3; c++) { const j = 4 * i + c; data[j] = (data[j] * (1 - a) + glow[c] * a) * (1 - edge) + line[c] * edge; }
+  }
+}
+function paintBigGround(g, W, H, { X, Y }, k) {
+  const w = Math.round(W * k), h = Math.round(H * k);
+  g.fillStyle = '#fff';
+  for (const p of MAP_LAND) { mapPath(g, p, X, Y); g.fill(); }
+  const mask = g.getImageData(0, 0, w, h).data;
+  g.fillStyle = LIGHT ? '#eff5f8' : '#060f1c'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = LIGHT ? 'rgba(40,90,130,.095)' : 'rgba(119,175,202,.105)'; g.lineWidth = 0.7; g.beginPath();
+  for (let i = -150; i <= 180; i += 30) { g.moveTo(X(i), 0); g.lineTo(X(i), H); }
+  for (let i = -60; i <= 90; i += 30) { g.moveTo(0, Y(i)); g.lineTo(W, Y(i)); }
+  g.stroke();
+  if (mask) { const pixels = g.getImageData(0, 0, w, h); mapCoast(mask, pixels.data, w, h, k, LIGHT); g.putImageData(pixels, 0, 0); }
+}
+/* Label anchors in the control centre. Dotted leaders point to the actual sites. */
+const BIG_POS = { eu: [.572, .19], am: [.225, .345], ch: [.425, .34], ap: [.827, .479], sa: [.325, .7], me: [.604, .49] };
+const BIG_NARROW = { eu: [.63, .34], am: [.15, .36], ch: [.39, .36], ap: [.85, .54], sa: [.30, .73], me: [.59, .69] };
+/* Keep text legible where a label crosses the bright coast or a lead. */
+function bigLabels(g, W, nx, ny, r, reg, D, icons, txt, P, soft) {
+  const compact = W < 720, size = compact ? 10 : 12, font = size + 'px monospace', bold = 'bold ' + font;
+  const bg = LIGHT ? 'rgba(244,249,252,.95)' : 'rgba(7,20,36,.94)';
+  const panel = (x, y, w, h) => { g.fillStyle = bg; g.fillRect(x, y, w, h); };
+  const team = D.tm && mapL('team'), line = team ? D.tm.have + '/' + Math.round(D.tm.need) : '';
+  const name = REGIONS[reg].ab + (D.hq ? ' ★' : ''), by = ny + r + 26;
+  g.font = bold;
+  const bw = Math.max(2 * r + 6, g.measureText(line).width || 0, g.measureText(name).width || 0), bx = nx - bw / 2;
+  panel(bx - 4, by - 18, bw + 8, team ? 39 : 17);
+  txt(name, nx, by - 6, bold, D.open ? P.text : soft, 'center');
+  if (D.open) txt(String(D.n), nx, ny + 4, 'bold ' + Math.min(size, Math.floor(2.85 * r / String(D.n).length)) + 'px monospace', '#04060e', 'center');
+  if (team) {
+    const f = D.tm.need > 0 ? D.tm.have / D.tm.need : 1;
+    g.fillStyle = P.ledOff; g.fillRect(bx, by, bw, 3);
+    g.fillStyle = D.tm.tired > CFG.ENG.quitAt ? '#ff4d6d' : D.tm.tired > 0.3 ? '#ffb347' : '#54cf93'; g.fillRect(bx, by, bw * clamp(f, 0, 1), 3);
+    if (f > 1.05) { g.fillStyle = P.text; g.fillRect(bx + bw - 1, by - 1, 2, 5); }
+    txt(line, nx, by + 15, font, soft, 'center');
+    if (D.tm.risk) icons.push(['🧲' + D.tm.risk, LIGHT ? '#905a00' : '#ffb347']);
+  }
+  const left = reg === 'am' || reg === 'ch', gap = r + 10;
+  const office = D.open && mapL('office') && D.p ? '✉ ' + mapShort(D.users) : '';
+  g.font = font;
+  const widths = icons.map(([t]) => (g.measureText(t).width || size) + 3), iw = widths.reduce((a, b) => a + b, 0);
+  const width = Math.max(iw, g.measureText(office).width || 0);
+  if (width) {
+    const room = Math.min((left ? nx : W - nx) - gap - 5, W * .20 - 2 * gap);
+    const side = width <= room, x = side ? (left ? nx - gap - width : nx + gap) : clamp(nx - width / 2, 5, W - width - 5);
+    const y = side ? ny - 13 : ny - gap - 6 - (office ? 16 : 0);
+    panel(x - 3, y - 13, width + 6, office ? 34 : 18);
+    let ix = x + (left ? width - iw : 0);
+    icons.forEach(([t, c], i) => { txt(t, ix, y, font, c); ix += widths[i]; });
+    if (office) txt(office, left ? x + width : x, y + 16, font, LIGHT ? '#00696f' : '#7fe0e3', left ? 'right' : 'left');
+  }
+  if (D.open && mapL('camp') && D.camp > 0) txt('📣', nx + (left ? gap : -gap - size), ny - r + 3, font);
+}
+function paintGround(g, W, H, top, B, big, k) {
+  if (big) return paintBigGround(g, W, H, B, k);
+  const { y0, h, X, Y } = B, grad = (a, b) => { const z = g.createLinearGradient(0, y0, 0, y0 + h); z.addColorStop(0, a); z.addColorStop(1, b); return z; };
+  g.fillStyle = LIGHT ? grad('#e2ebf2', '#cfdfeb') : grad('#0a1830', '#050b1a'); g.fillRect(0, top - 2, W, H - top + 2);
+  g.strokeStyle = LIGHT ? 'rgba(40,80,120,0.09)' : 'rgba(120,180,255,0.07)'; g.lineWidth = 1; g.beginPath();
+  for (let lo = -330; lo <= 330; lo += 30) { const x = X(lo); if (x > 0 && x < W) { g.moveTo(x, top - 2); g.lineTo(x, H); } }
+  for (let la = -60; la <= 90; la += 30) { const y = Y(la); if (y > top - 2 && y < H) { g.moveTo(0, y); g.lineTo(W, y); } } g.stroke();
+  g.lineJoin = 'round'; for (const [lw, al] of [[6, 0.12], [3, 0.2]]) { g.lineWidth = lw; g.strokeStyle = LIGHT ? 'rgba(255,255,255,' + (al * 2.2).toFixed(2) + ')' : 'rgba(41,140,230,' + al + ')'; for (const p of MAP_LAND) { mapPath(g, p, X, Y); g.stroke(); } }
+  g.fillStyle = LIGHT ? grad('#adc2b2', '#c8d0ae') : grad('#1d4468', '#163350'); g.strokeStyle = LIGHT ? '#83a08d' : '#3f86bd'; g.lineWidth = 0.8;
+  for (const p of MAP_LAND) { mapPath(g, p, X, Y); g.stroke(); g.fill(); } g.lineWidth = 1;
+}
+function mapGround(g, W, H, top, B, big) {
+  const k = big ? Math.max(2, DPR()) : DPR(), key = [W, H, top, LIGHT, k].join('|'), id = big ? 'big' : 'small'; let M = MAP_G[id];
+  if (!M || M.key !== key) { const c = M ? M.c : document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); const q = c.getContext('2d'); q.setTransform(k, 0, 0, k, 0, 0); paintGround(q, W, H, top, B, big, k); M = MAP_G[id] = { key, c }; }
+  g.drawImage(M.c, 0, (top - 2) * k, W * k, (H - top + 2) * k, 0, top - 2, W, H - top + 2);
+}
 function drawMap(top, W, H, s, P, hit, g, big) {
   g = g || cx; const fs = (n, f) => (big ? Math.round(n * 1.5) : n) + 'px ' + (f || 'monospace');
-  const w0 = W - 12, h0 = H - top - (big ? 26 : 17), w = Math.min(w0, h0 * MAP_AR), h = Math.min(h0, w0 / MAP_AR), x0 = 6 + (w0 - w) / 2, y0 = top + (h0 - h) / 2, X = lon => x0 + (lon - MAP_BOX.lon[0]) / (MAP_BOX.lon[1] - MAP_BOX.lon[0]) * w, Y = lat => y0 + (MAP_BOX.lat[1] - lat) / (MAP_BOX.lat[1] - MAP_BOX.lat[0]) * h;
+  const w0 = W - 12, h0 = H - top - (big ? 26 : 17), w = Math.min(w0, h0 * MAP_AR), h = Math.min(h0, w0 / MAP_AR), x0 = 6 + (w0 - w) / 2, y0 = top + (h0 - h) / 2;
+  const X = big ? lon => W * (.027 + .94 * (lon + 166) / 347) : lon => x0 + (lon - MAP_BOX.lon[0]) / (MAP_BOX.lon[1] - MAP_BOX.lon[0]) * w;
+  const Y = big ? lat => H * (.09 + .85 * (82 - lat) / 135) : lat => y0 + (MAP_BOX.lat[1] - lat) / (MAP_BOX.lat[1] - MAP_BOX.lat[0]) * h;
   const txt = (v, x, y, f, c, al) => { g.font = f || '9px monospace'; g.fillStyle = c || P.text; g.textAlign = al || 'left'; g.fillText(v, x, y); g.textAlign = 'left'; };
-  g.fillStyle = P.bg; g.fillRect(0, top - 2, W, H - top + 2);
-  g.strokeStyle = LIGHT ? 'rgba(0,0,0,0.06)' : 'rgba(41,230,255,0.06)'; g.lineWidth = 1; g.beginPath();
-  for (let lo = -150; lo <= 180; lo += 30) { g.moveTo(X(lo), y0); g.lineTo(X(lo), y0 + h); }
-  for (let la = -30; la <= 60; la += 30) { g.moveTo(x0, Y(la)); g.lineTo(x0 + w, Y(la)); } g.stroke();
-  g.fillStyle = LIGHT ? '#c3cfdd' : '#0f1c38'; g.strokeStyle = LIGHT ? '#93a6bd' : '#1b4f7a';
-  for (const poly of MAP_LAND) { g.beginPath(); poly.forEach((q, i) => i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1]))); g.closePath(); g.fill(); g.stroke(); }
+  mapGround(g, W, H, top, { x0, y0, w, h, X, Y }, big); const soft = LIGHT ? P.ledDim : '#8fb9d8';
   const I = mapCache();
-  const pos = reg => [X(MAP_REG[reg].n[0]), Y(MAP_REG[reg].n[1])], rad = reg => (big ? 1.8 : 1) * (I[reg].open ? 7 + Math.min(5, Math.log10(1 + I[reg].n) * 1.8) : 5);
+  const anchors = W < 620 ? BIG_NARROW : BIG_POS;
+  const pos = reg => big ? [W * anchors[reg][0], H * anchors[reg][1]] : [X(MAP_REG[reg].n[0]), Y(MAP_REG[reg].n[1])], rad = reg => big ? (I[reg].open ? (W < 720 ? 16 : 20) : 9) : (I[reg].open ? 7 + Math.min(5, Math.log10(1 + I[reg].n) * 1.8) : 5);
   /* leads on their way */
   if (mapL('lead')) { let k = 0;
     for (const l of S.leads) { if (l.type || k > 40) continue; const a = originId(l), b = regOfSite(leadSite(l)); if (!MAP_REG[a] || !MAP_REG[b]) continue; k++; const [ax, ay] = pos(a), [bx, by] = pos(b), f = (s * 0.25 + (l.id % 17) / 17) % 1;
@@ -13008,43 +13181,56 @@ function drawMap(top, W, H, s, P, hit, g, big) {
     g.strokeStyle = c.rent ? 'rgba(255,179,71,0.8)' : 'rgba(255,77,109,' + (0.7 + 0.3 * Math.sin(s * 4)) + ')'; g.lineWidth = big ? 3 : 2; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(mx, my, bx, by); g.stroke(); g.setLineDash([]); g.lineWidth = 1; txt('✂️', ax / 4 + mx / 2 + bx / 4, ay / 4 + my / 2 + by / 4 + 4, fs(10, 'serif'), null, 'center'); } }
   eggMap(X, Y, hit, big, txt, fs(11, 'serif'));
   for (const reg of HQ) { const D = I[reg], [nx, ny] = pos(reg), [px, py] = [X(MAP_REG[reg].p[0]), Y(MAP_REG[reg].p[1])], r = rad(reg), G = REGIONS[reg];
-    if (Math.hypot(nx - px, ny - py) > 4) { g.strokeStyle = P.ledDim; g.setLineDash([1, 2]); g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke(); g.setLineDash([]); g.fillStyle = P.ledDim; g.fillRect(px - 1.5, py - 1.5, 3, 3); }
+    if (Math.hypot(nx - px, ny - py) > 4) { g.strokeStyle = big ? soft : P.ledDim; g.setLineDash([1, 2]); g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke(); g.setLineDash([]); g.fillStyle = big ? soft : P.ledDim; g.fillRect(px - 1.5, py - 1.5, 3, 3); }
     if (D.open && mapL('camp') && D.camp > 0) { g.strokeStyle = '#ffd23d'; g.setLineDash([3, 3]); g.lineDashOffset = -s * 8; g.beginPath(); g.arc(nx, ny, r + 9, 0, Math.PI * 2); g.stroke(); g.setLineDash([]); g.lineDashOffset = 0; }
     if (D.open && mapL('atk') && D.atk) { g.strokeStyle = 'rgba(255,77,109,' + (0.5 + 0.4 * Math.sin(s * 5)) + ')'; g.lineWidth = 2; g.beginPath(); g.arc(nx, ny, r + 6 + 2 * Math.sin(s * 5), 0, Math.PI * 2); g.stroke(); g.lineWidth = 1; }
     if (D.open && mapL('thr') && D.thr) { const sh = D.sh, lv = D.lv, f = clamp(sh / THR.bad, 0.15, 1), rr = r + 5 + 12 * f * (big ? 1.6 : 1); g.fillStyle = ['rgba(57,196,106,', 'rgba(255,179,71,', 'rgba(255,77,109,'][lv] + (0.12 + 0.33 * f).toFixed(2) + ')'; g.beginPath(); g.arc(nx, ny, rr, 0, Math.PI * 2); g.fill(); }   // 7.13.0: by the share that got through, not against the busiest region
     g.beginPath(); g.arc(nx, ny, r, 0, Math.PI * 2);
-    if (D.open) { g.fillStyle = ['rgba(57,196,106,0.8)', 'rgba(255,179,71,0.85)', 'rgba(255,77,109,0.85)'][D.hh.lv]; g.fill(); g.strokeStyle = P.text; g.stroke(); }
-    else { g.fillStyle = LIGHT ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.05)'; g.fill(); g.strokeStyle = P.ledDim; g.setLineDash([2, 2]); g.stroke(); g.setLineDash([]); }
-    if (D.open && mapL('load')) { g.strokeStyle = P.ledOff; g.lineWidth = 2.5; g.beginPath(); g.arc(nx, ny, r + 3, 0, Math.PI * 2); g.stroke(); g.strokeStyle = fillCol(D.fill / 100); g.beginPath(); g.arc(nx, ny, r + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(D.fill / 100, 0, 1)); g.stroke(); g.lineWidth = 1; }
-    txt(G.ab + (D.hq ? '★' : ''), nx, ny + r + 12, (big ? 'bold 12px' : 'bold 9px') + ' monospace', D.open ? P.text : P.ledDim, 'center');
-    if (D.open) txt(String(D.n), nx, ny + (big ? 4 : 3), (big ? 'bold 11px' : '8px') + ' monospace', '#04060e', 'center');
-    let ix = nx + r + 4; const icon = (t, c) => { txt(t, ix, ny - r + 3, fs(9, 'serif'), c); g.font = fs(9, 'serif'); ix += (g.measureText(t).width || 9) + 2; };
-    if (D.open && mapL('atk') && D.atk) icon('☠️' + D.atk, '#ff4d6d');
+    if (big && D.open) {
+      g.fillStyle = ['#54cf93', '#ffb347', '#ff6b81'][D.hh.lv]; g.fill(); g.strokeStyle = '#08152a'; g.lineWidth = 2; g.stroke(); g.lineWidth = 1;
+    } else if (D.open) { g.fillStyle = ['rgba(57,196,106,0.8)', 'rgba(255,179,71,0.85)', 'rgba(255,77,109,0.85)'][D.hh.lv]; g.fill(); g.strokeStyle = P.text; g.stroke(); }
+    else { g.fillStyle = LIGHT ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.05)'; g.fill(); g.strokeStyle = big ? soft : P.ledDim; g.setLineDash([2, 2]); g.stroke(); g.setLineDash([]); }
+    if (D.open && mapL('load')) { g.strokeStyle = big ? (LIGHT ? '#c0d2df' : '#244261') : P.ledOff; g.lineWidth = big ? 3 : 2.5; g.beginPath(); g.arc(nx, ny, r + 3, 0, Math.PI * 2); g.stroke(); g.strokeStyle = fillCol(D.fill / 100); g.beginPath(); g.arc(nx, ny, r + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(D.fill / 100, 0, 1)); g.stroke(); g.lineWidth = 1; }
+    const icons = [];
+    let ix = nx + r + 4;
+    const icon = (t, c) => {
+      if (big) { icons.push([t, c]); return; }
+      g.font = fs(9, 'serif'); const tw = (g.measureText(t).width || 9) + 2;
+      txt(t, ix, ny - r + 3, fs(9, 'serif'), c); ix += tw;
+    };
+    if (!big) {
+      txt(G.ab + (D.hq ? '★' : ''), nx, ny + r + 12, 'bold 9px monospace', D.open ? P.text : soft, 'center');
+      if (D.open) txt(String(D.n), nx, ny + 3, '8px monospace', '#04060e', 'center');
+    }
+    if (D.open && mapL('atk') && D.atk) icon((big ? '☠ ' : '☠️') + D.atk, big && LIGHT ? '#ad1533' : '#ff4d6d');
     if (D.open && mapL('thr') && D.cp) icon('🎯', '#ff4d6d');
     if (mapL('crisis')) { if (D.fi) icon('🔥'); if (D.ec) icon(D.ec.icon); if (D.co) icon('🌩️'); if (D.cr) icon('📰');
       if (D.ec || D.co || D.fi) { g.strokeStyle = 'rgba(255,140,40,' + (0.55 + 0.3 * Math.sin(s * 3)) + ')'; g.lineWidth = 2; g.setLineDash([4, 3]); g.beginPath(); g.arc(nx, ny, r + (big ? 14 : 10), 0, Math.PI * 2); g.stroke(); g.setLineDash([]); g.lineWidth = 1; } }
     if (steveOn() && D.st === S.steve.site) icon('🧑‍💻');
     if (D.hq && arenaOn()) icon('🏟️'); if (D.open && bunkerOn()) icon('🏔️'); else if (D.hq && S.bunker) icon('🏗️'); if (D.open && ndcHas(D.st, 'base')) icon('🏢'); else if (D.open && ndcRun(D.st)) icon('🏗️');
-    if (D.open && mapL('office') && D.p) txt('✉️' + mapShort(D.users), nx + r + 4, ny + (big ? 12 : 8), fs(8), LIGHT ? '#00838a' : '#7fe0e3');
-    if (D.open && mapL('camp') && D.camp > 0) txt('📣', nx - r - (big ? 18 : 12), ny - r + 3, fs(9, 'serif'));
-    if (D.tm && mapL('team')) { const bw = 2 * r + 8, bh = big ? 4 : 3, bx = nx - bw / 2, by = ny + r + (big ? 17 : 15), f = D.tm.need > 0 ? D.tm.have / D.tm.need : 1;
-      g.fillStyle = P.ledOff; g.fillRect(bx, by, bw, bh); g.fillStyle = D.tm.tired > CFG.ENG.quitAt ? '#ff4d6d' : D.tm.tired > 0.3 ? '#ffb347' : '#39c46a'; g.fillRect(bx, by, bw * clamp(f, 0, 1), bh);
-      if (f > 1.05) { g.fillStyle = P.text; g.fillRect(bx + bw - 1, by - 1, 2, bh + 2); }
-      if (big) txt(D.tm.have + '/' + Math.round(D.tm.need), nx, by + bh + 11, fs(7), P.ledDim, 'center');
-      if (D.tm.risk) icon('🧲' + D.tm.risk, '#ffb347'); }
-    hit.push({ x: nx - r - 6, y: ny - r - 6, w: 2 * r + 12, h: 2 * r + 20, tip: D.tip, fn: () => mapOpen(reg), reg }); }
+    if (big) bigLabels(g, W, nx, ny, r, reg, D, icons, txt, P, soft);
+    else {
+      if (D.open && mapL('office') && D.p) txt('✉️' + mapShort(D.users), nx + r + 4, ny + 8, fs(8), LIGHT ? '#00696f' : '#7fe0e3', 'left');
+      if (D.open && mapL('camp') && D.camp > 0) txt('📣', nx - r - 12, ny - r + 3, fs(9, 'serif'));
+      if (D.tm && mapL('team')) { const bw = 2 * r + 8, bh = 3, bx = nx - bw / 2, by = ny + r + 15, f = D.tm.need > 0 ? D.tm.have / D.tm.need : 1;
+        g.fillStyle = P.ledOff; g.fillRect(bx, by, bw, bh); g.fillStyle = D.tm.tired > CFG.ENG.quitAt ? '#ff4d6d' : D.tm.tired > 0.3 ? '#ffb347' : '#39c46a'; g.fillRect(bx, by, bw * clamp(f, 0, 1), bh);
+        if (f > 1.05) { g.fillStyle = P.text; g.fillRect(bx + bw - 1, by - 1, 2, bh + 2); }
+        if (D.tm.risk) icon('🧲' + D.tm.risk, '#ffb347'); }
+    }
+    hit.push({ x: nx - r - 6, y: ny - r - 6, w: 2 * r + 12, h: 2 * r + (big ? 33 : 20), tip: D.tip, fn: () => mapOpen(reg), reg }); }
   /* the crises at the top left */
-  if (mapL('crisis')) { const C = mapCrises(), max = 4, lh = big ? 16 : 11, f = fs(8); let y = top + 2;
+  if (mapL('crisis')) { const C = mapCrises(), max = 4, lh = big ? (W < 720 ? 16 : 22) : 11, f = fs(8); let y = top + 2;
     for (const c of C.slice(0, C.length > max ? max - 1 : max).concat(C.length > max ? [['+' + (C.length - max + 1) + ' more', C.slice(max - 1).map(x => x[0]).join(' · '), null]] : [])) {
       const lb = big ? c[0] : c[3] || c[0]; g.font = f; const tw = (g.measureText(lb).width || lb.length * 5) + 8; g.fillStyle = LIGHT ? 'rgba(255,240,220,0.9)' : 'rgba(40,22,8,0.85)'; g.fillRect(6, y, tw, lh - 1); g.strokeStyle = 'rgba(255,140,40,0.7)'; g.strokeRect(6.5, y + 0.5, tw - 1, lh - 2);
-      txt(lb, 10, y + (big ? 11 : 8), f, LIGHT ? '#8a4a00' : '#ffb347'); hit.push({ x: 6, y, w: tw, h: lh - 1, tip: c[1], fn: c[2] || (() => {}) }); y += lh; } }
+      txt(lb, 10, y + (big ? lh / 2 + 3 : 8), f, LIGHT ? '#8a4a00' : '#ffb347'); hit.push({ x: 6, y, w: tw, h: lh - 1, tip: c[1], fn: c[2] || (() => {}) }); y += lh; } }
+  if (big) return;
   /* the layers and the switch to the slim table */
-  let lx = 6; const ly = H - (big ? 20 : 14), lh = big ? 18 : 12, LS = mapLs(); g.font = fs(8); const short = LS.reduce((t, L) => t + (g.measureText(L[1]).width || L[1].length * 5) + 11, 0) > W - 80;
+  let lx = 6; const ly = H - 14, lh = 12, LS = mapLs(); g.font = fs(8); const short = LS.reduce((t, L) => t + (g.measureText(L[1]).width || L[1].length * 5) + 11, 0) > W - 80;
   for (const L of LS) { const on = mapL(L[0]), lb = short ? L[3] : L[1]; g.font = fs(8); const tw = (g.measureText(lb).width || lb.length * 5) + 8;
-    g.fillStyle = on ? (LIGHT ? 'rgba(0,0,0,0.12)' : 'rgba(41,230,255,0.16)') : 'transparent'; g.strokeStyle = P.line; g.fillRect(lx, ly, tw, lh); g.strokeRect(lx + 0.5, ly + 0.5, tw - 1, lh - 1);
-    txt(lb, lx + 4, ly + (big ? 13 : 9), fs(8), on ? P.text : P.ledDim); hit.push({ x: lx, y: ly, w: tw, h: lh, tip: L[2] + (on ? '. Click: hide' : '. Click: show'), fn: () => { UIP.mapL = Object.assign({}, UIP.mapL, { [L[0]]: on ? 0 : 1 }); uiSave(); } }); lx += tw + 3; }
-  if (!big) { mapSwitch(W, top, P, hit, '▤ SITES', 'The slim table of every site with a bar per hardware', 'sites', g); g.font = '9px monospace'; mapSwitch(W - (g.measureText('▤ SITES').width || 40) - 14, top, P, hit, '⛶', 'The control centre: the map big, with every region beside it', 'big', g); }
-  if (!S.speed && S.run && !big) txt('PAUSED', x0 + w / 2, mapL('crisis') && mapCrises().length ? ly - 4 : top + 10, 'bold 11px monospace', P.warn, 'center');
+    g.fillStyle = on ? (LIGHT ? '#c3d3df' : '#0f3550') : LIGHT ? 'rgba(255,255,255,0.5)' : 'rgba(5,11,26,0.6)'; g.strokeStyle = P.line; g.fillRect(lx, ly, tw, lh); g.strokeRect(lx + 0.5, ly + 0.5, tw - 1, lh - 1);
+    txt(lb, lx + 4, ly + 9, fs(8), on ? P.text : soft); hit.push({ x: lx, y: ly, w: tw, h: lh, tip: L[2] + (on ? '. Click: hide' : '. Click: show'), fn: () => mapToggle(L[0]) }); lx += tw + 3; }
+  mapSwitch(W, top, P, hit, '▤ SITES', 'The slim table of every site with a bar per hardware', 'sites', g); g.font = '9px monospace'; mapSwitch(W - (g.measureText('▤ SITES').width || 40) - 14, top, P, hit, '⛶', 'The control centre: the map big, with every region beside it', 'big', g);
+  if (!S.speed && S.run) txt('PAUSED', x0 + w / 2, mapL('crisis') && mapCrises().length ? ly - 4 : top + 10, 'bold 11px monospace', P.warn, 'center');
 }
 /* the chip at the top right that switches between the map and the slim table */
 function mapSwitch(W, y, P, hit, lb, tip, to, g) {
@@ -13060,20 +13246,33 @@ function mapBig() {
   S.modal = true; S.achSpeed = S.speed; S.speed = 0; showBig();
 }
 function showBig() {
-  S.regWin = '*'; const row = reg => { const I = mapInfo(reg), G = REGIONS[reg];
-    return '<tr><td style="white-space:nowrap">' + pbBtn('regwin2', G.icon + ' ' + G.ab, { k: reg, tip: G.name }) + (I.hq ? ' <span class="dim">HQ</span>' : '') + '</td>' + (I.open ? '<td style="text-align:right">' + I.n + '</td><td style="text-align:right">' + I.fill + '%</td><td style="text-align:right" class="' + (I.prof >= 0 ? 'g' : 'r') + '">' + money(I.prof) + '</td>' + (tm ? '<td style="text-align:right">' + (I.tm ? mapTeamTxt(I.tm) : '') + '</td>' : '') + '<td>' + [I.atk ? '<span class="r">☠️' + I.atk + '</span>' : '', I.ec ? I.ec.icon : '', I.co ? '🌩️' : '', I.cr ? '📰' : '', I.camp > 0 ? '📣' : ''].join(' ') + '</td>' : '<td colspan="' + (tm ? 5 : 4) + '" class="dim">no site</td>') + '</tr>'; }, tm = teamOn();
-  overlay('<!--wide--><h1 style="font-size:26px;letter-spacing:3px">🗺️ CONTROL CENTRE</h1><canvas id="bigMap" style="width:100%;height:440px;border:1px solid var(--line);border-radius:4px;display:block"></canvas>' +
-    '<p class="dim">Hover a region for its numbers, click it for everything about it. The switches at the bottom show or hide a layer.</p><table style="width:100%"><tr class="dim"><td>Region</td><td style="text-align:right">Clients</td><td style="text-align:right">Fill</td><td style="text-align:right">Site profit/day</td>' + (tm ? '<td style="text-align:right">Team</td>' : '') + '<td>Now</td></tr>' + HQ.map(row).join('') + '</table>' +
-    '<br><button class="big alt" data-act="back">BACK TO THE GAME</button>');
+  S.regWin = '*';
+  const tm = teamOn(), regions = mapCache(), open = HQ.filter(reg => regions[reg].open);
+  const row = reg => {
+    const I = regions[reg], G = REGIONS[reg], site = pbBtn('regwin2', G.icon + ' ' + G.ab + (I.hq ? ' ★' : ''), { k: reg, tip: G.name });
+    const label = '<tr><td>' + site + (I.hq ? ' <span class="y">HQ</span>' : '') + '</td>';
+    if (!I.open) return label + '<td class="dim" colspan="' + (tm ? 5 : 4) + '">no site</td></tr>';
+    const now = [I.atk ? '<span class="r">☠ ' + I.atk + '</span>' : '', I.fi ? '🔥' : '', I.ec ? I.ec.icon : '', I.co ? '🌩️' : '', I.cr ? '📰' : '', I.camp > 0 ? '📣' : ''].filter(Boolean);
+    return label + '<td>' + NF.format(I.n) + '</td><td>' + I.fill + '%</td><td class="' + (I.prof >= 0 ? 'g' : 'r') + '">' + money(I.prof) + '</td>' +
+      (tm ? '<td>' + (I.tm ? mapTeamTxt(I.tm, '/') : '') + '</td>' : '') + '<td>' + now.join(' ') + '</td></tr>';
+  };
+  const layers = mapLs().map(([k, label, tip]) => '<button class="alt" data-act="maplayer" data-k="' + k + '" aria-pressed="' + mapL(k) + '" title="' + tip + '">' + (k === 'load' ? '◔ ' : '') + label + '</button>');
+  overlay('<!--wide--><div class="mapHead"><h1>🗺️ CONTROL CENTRE</h1><span class="dim">DAY ' + NF.format(S.day) + '</span>' +
+    '<button class="alt" data-act="maptheme" title="Switch the game theme">' + (LIGHT ? '☾ DARK' : '☀ LIGHT') + '</button></div>' +
+    '<canvas id="bigMap" aria-label="World map. Select a region in the table below for details."></canvas><div class="mapLayers">' + layers.join('') + '</div>' +
+    '<div class="mapHint dim">Hover over a region for its numbers. Select a marker or a region below for details.</div>' +
+    '<div class="mapRows"><table><tr class="dim"><td>Region</td><td>Clients</td><td>Fill</td><td>Site profit/day</td>' + (tm ? '<td>Team</td>' : '') + '<td>Now</td></tr>' + HQ.map(row).join('') + '</table></div>' +
+    '<div class="mapFoot"><button class="big alt" data-act="back">BACK TO THE GAME</button><span class="dim">' + open.length + (open.length === 1 ? ' SITE' : ' SITES') + ' · ' + NF.format(S.clients.length) + ' CLIENTS</span></div>');
+
   const c = $('bigMap'); if (c && c.addEventListener && !c.dataset.on) { c.dataset.on = '1'; const at = e => { const b = c.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; for (let i = BIG_HIT.length - 1; i >= 0; i--) { const z = BIG_HIT[i]; if (x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h) return z; } return null; };
     c.addEventListener('mousemove', e => { const z = at(e); c.title = z ? z.tip : ''; c.style.cursor = z && !z.egg ? 'pointer' : ''; });
     c.addEventListener('click', e => { const z = at(e); if (!z) return; if (z.reg) showRegion(z.reg); else if (z.fn) z.fn(); }); }
 }
 /* every frame while the control centre is open */
 function drawBig(t) {
-  const c = $('bigMap'); if (!c || S.regWin !== '*' || !c.getContext) return; if (c.width !== c.clientWidth || c.height !== c.clientHeight) { c.width = c.clientWidth; c.height = c.clientHeight; }
-  const g = c.getContext('2d'), P = PAL[LIGHT ? 'light' : 'dark'], hit = []; g.fillStyle = P.bg; g.fillRect(0, 0, c.width, c.height);
-  drawMap(6, c.width, c.height, t / 1000, P, hit, g, true); BIG_HIT = hit;
+  const c = $('bigMap'); if (!c || S.regWin !== '*' || !c.getContext || !c.clientWidth || !c.clientHeight) return; const k = fitCanvas(c);
+  const g = c.getContext('2d'), P = PAL[LIGHT ? 'light' : 'dark'], hit = []; g.setTransform(k, 0, 0, k, 0, 0);
+  drawMap(2, c.clientWidth, c.clientHeight, t / 1000, P, hit, g, true); BIG_HIT = hit;
 }
 /* ---- the region window */
 function mapOpen(reg) {
@@ -13113,10 +13312,19 @@ function showRegion(reg) {
     (t === 'sum' ? regSumHtml(I) : '<table style="width:100%">' + (regRows(t, I.st) || '<tr><td class="dim">Nothing here for this region.</td></tr>') + '</table>') +
     '<br><button class="big alt" data-act="back">BACK TO THE GAME</button>');
 }
-const MAP_ACTS = ['regtab', 'regwin2', 'regracks', 'regsite', 'regbig', 'regteam', 'regafr'];
-const mapTeamTxt = T => '<span class="' + (T.need > 0 && T.have < T.need - 0.5 ? 'y' : '') + '">' + T.have + ' of ' + Math.round(T.need) + '</span>';
+const MAP_ACTS = ['maplayer', 'maptheme', 'regtab', 'regwin2', 'regracks', 'regsite', 'regbig', 'regteam', 'regafr'];
+const mapTeamTxt = (T, sep = ' of ') => '<span class="' + (T.need > 0 && T.have < T.need - 0.5 ? 'y' : '') + '">' + T.have + sep + Math.round(T.need) + '</span>';
 function mapAct(a, k) {
   if (!S.run || !S.modal || !S.regWin) return;
+  if (a === 'maptheme') { if (S.regWin === '*') { setTheme(!LIGHT, true); showBig(); } return; }
+  if (a === 'maplayer') {
+    if (S.regWin === '*' && mapLs().some(L => L[0] === k)) {
+      mapToggle(k);
+      const b = $('ovbox').querySelectorAll('[data-act="maplayer"]');
+      for (const el of b) if (el.dataset.k === k) el.setAttribute('aria-pressed', String(mapL(k)));
+    }
+    return;
+  }
   if (a === 'regtab') { UIP.regTab = k; uiSave(); showRegion(S.regWin); return; }
   if (a === 'regwin2') { if (REGIONS[k]) showRegion(k); return; }
   if (a === 'regbig') { showBig(); return; }
